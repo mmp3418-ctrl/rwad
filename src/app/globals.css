@@ -6,63 +6,87 @@
   --font-arabic: var(--font-cairo), "Tahoma", sans-serif;
   --font-latin: var(--font-plus-jakarta), "Segoe UI", sans-serif;
   --color-navy: #0b2d5b;
-  --color-navy-deep: #061326;
+  --color-navy-deep: #050d1a;
   --color-silver: #c0c6cc;
   --color-crimson: #8b0000;
-  --color-surface: var(--surface);
-  --color-surface-elevated: var(--surface-elevated);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
 }
 
+/* ─── Light Mode (default) ─── */
 :root {
   --navy: #0b2d5b;
-  --navy-deep: #061326;
+  --navy-deep: #050d1a;
   --silver: #c0c6cc;
   --crimson: #8b0000;
-  --surface: #f8fafc;
+
+  --surface: #f1f5f9;
   --surface-elevated: #ffffff;
+  --surface-muted: #e2e8f0;
+
   --ink: #0f172a;
+  --ink-heading: #0b2d5b;
+  --ink-body: #334155;
   --ink-muted: #475569;
-  --border: color-mix(in srgb, #c0c6cc 45%, transparent);
+
+  --border: rgb(226 232 240 / 0.9);
+  --border-strong: #cbd5e1;
+
+  --nav-bg: rgb(255 255 255 / 0.88);
+  --card-bg: #ffffff;
+  --card-shadow: 0 12px 40px rgb(15 23 42 / 0.06);
+
+  --input-bg: #ffffff;
+  --input-text: #0f172a;
+  --input-border: #cbd5e1;
+  --input-placeholder: #64748b;
+
   --accent: #8b0000;
-  --nav-bg: color-mix(in srgb, #ffffff 82%, transparent);
-  --hero-overlay: linear-gradient(
-    115deg,
-    color-mix(in srgb, #0b2d5b 88%, transparent) 0%,
-    color-mix(in srgb, #061326 75%, transparent) 100%
-  );
-  --card-glass: color-mix(in srgb, #ffffff 92%, transparent);
-  --shadow-soft: 0 18px 50px color-mix(in srgb, #0b2d5b 10%, transparent);
+  --ring: rgb(139 0 0 / 0.35);
 }
 
+/* ─── Dark Mode ─── */
 .dark {
-  --surface: #061326;
-  --surface-elevated: color-mix(in srgb, #0b2d5b 30%, #061326);
-  --ink: #f1f5f9;
-  --ink-muted: #c0c6cc;
-  --border: color-mix(in srgb, #c0c6cc 28%, transparent);
+  --surface: #050d1a;
+  --surface-elevated: #0b192c;
+  --surface-muted: #0f2138;
+
+  --ink: #ffffff;
+  --ink-heading: #ffffff;
+  --ink-body: #cbd5e1;
+  --ink-muted: #94a3b8;
+
+  --border: rgb(192 198 204 / 0.2);
+  --border-strong: rgb(192 198 204 / 0.35);
+
+  --nav-bg: rgb(5 13 26 / 0.88);
+  --card-bg: #0b192c;
+  --card-shadow: 0 18px 48px rgb(0 0 0 / 0.45);
+
+  --input-bg: #081222;
+  --input-text: #ffffff;
+  --input-border: rgb(192 198 204 / 0.3);
+  --input-placeholder: #94a3b8;
+
   --accent: #8b0000;
-  --nav-bg: color-mix(in srgb, #061326 78%, transparent);
-  --card-glass: color-mix(in srgb, #0b2d5b 30%, transparent);
-  --shadow-soft: 0 22px 60px color-mix(in srgb, #000000 45%, transparent);
+  --ring: rgb(192 198 204 / 0.35);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: hidden;
   background: var(--surface);
-  color: var(--ink);
+  color: var(--ink-body);
   transition:
     background-color 0.35s ease,
     color 0.35s ease;
@@ -78,39 +102,63 @@ body[data-locale="en"] {
   font-family: var(--font-latin);
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--ink-heading);
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
 ::selection {
-  background: color-mix(in srgb, #8b0000 28%, transparent);
+  background: rgb(139 0 0 / 0.28);
   color: var(--ink);
+}
+
+/* Custom scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #8b0000 #0b2d5b;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0b2d5b;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b0000, #5c0000);
+  border: 2px solid #0b2d5b;
 }
 
 .engineering-grid {
   background-image:
-    linear-gradient(color-mix(in srgb, #c0c6cc 18%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, #c0c6cc 18%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgb(192 198 204 / 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(192 198 204 / 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-.metallic-divider {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, #c0c6cc 70%, transparent),
-    transparent
-  );
+.metallic-line {
+  background: linear-gradient(90deg, #0b2d5b, #c0c6cc, #8b0000);
 }
 
 .section-pad {
-  padding-inline: clamp(1.25rem, 4vw, 5rem);
+  padding-inline: clamp(1.15rem, 4vw, 5rem);
 }
 
 .container-max {
   width: 100%;
-  max-width: 72rem;
+  max-width: 74rem;
   margin-inline: auto;
 }
 
@@ -120,21 +168,48 @@ a {
   display: inline-block;
 }
 
+/* Bulletproof form controls */
 .field-input {
   width: 100%;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
-  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--input-text);
+  padding: 0.8rem 0.95rem;
   font-size: 0.95rem;
   outline: none;
-  transition: border-color 0.2s ease;
-}
-
-.field-input:focus {
-  border-color: color-mix(in srgb, var(--crimson) 70%, var(--border));
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .field-input::placeholder {
-  color: color-mix(in srgb, var(--ink-muted) 75%, transparent);
+  color: var(--input-placeholder);
+}
+
+.field-input:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.field-input option {
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+.card-surface {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+.text-heading {
+  color: var(--ink-heading);
+}
+
+.text-body {
+  color: var(--ink-body);
+}
+
+.text-muted {
+  color: var(--ink-muted);
 }

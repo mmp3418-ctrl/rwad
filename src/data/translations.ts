@@ -12,6 +12,7 @@ export const translations = {
       home: "الرئيسية",
       services: "خدماتنا",
       about: "عن الشركة",
+      sectors: "قطاعات الأعمال",
       contact: "تواصل معنا",
       cta: "اطلب استشارة",
       openMenu: "فتح القائمة",
@@ -25,12 +26,30 @@ export const translations = {
         "شريككم الموثوق في ليبيا لتوفير أحدث المركبات والمعدات الثقيلة والحلول البحرية من الأسواق العالمية، مع دعم فني وخدمة ما بعد البيع بمعايير احترافية.",
       ctaPrimary: "استكشف خدماتنا",
       ctaSecondary: "تواصل مباشرة",
+      stats: [
+        {
+          value: "+100%",
+          label: "مطابقة للمواصفات القياسية",
+          detail: "Certified Quality Standards",
+        },
+        {
+          value: "3 قطاعات",
+          label: "سيارات • معدات ثقيلة • مركبات بحرية",
+          detail: "Land • Heavy • Marine",
+        },
+        {
+          value: "توريد مباشر",
+          label: "من كبرى الأسواق العالمية",
+          detail: "Direct Global Sourcing",
+        },
+      ],
     },
     services: {
-      eyebrow: "قطاعات الأعمال",
+      eyebrow: "منظومة الخدمات",
       title: "خدماتنا",
       description:
         "منظومة متكاملة تغطي الاستيراد والتوريد والتأجير وقطع الغيار والكماليات عبر القطاعات البرية والثقيلة والبحرية.",
+      request: "اطلب هذه الخدمة",
       items: [
         {
           id: "01",
@@ -67,6 +86,32 @@ export const translations = {
           title: "الكماليات والإكسسوارات",
           description:
             "تشكيلة واسعة من كماليات السيارات ومعدات التجهيز عالية الجودة.",
+        },
+      ],
+    },
+    sectors: {
+      eyebrow: "نطاق التغطية",
+      title: "قطاعات الأعمال",
+      description:
+        "ثلاث ركائز تشغيلية تغطي النقل البري، المعدات الثقيلة، والحلول البحرية بمعايير مؤسسية دقيقة.",
+      items: [
+        {
+          id: "land",
+          title: "القطاع البري والتجاري",
+          description:
+            "سيارات حديثة، أساطيل تأجير، وقطع غيار أصلية للمؤسسات والأفراد.",
+        },
+        {
+          id: "heavy",
+          title: "القطاع الصناعي والإنشائي",
+          description:
+            "آلات ومعدات ثقيلة للمشاريع الكبرى ومتطلبات التشغيل الميداني.",
+        },
+        {
+          id: "marine",
+          title: "القطاع البحري والترفيهي",
+          description:
+            "موطوات البحر (الجات سكي) ووسائل النقل البحري وكمالياتها.",
         },
       ],
     },
@@ -116,6 +161,9 @@ export const translations = {
       phoneLabel: "هاتف / واتساب",
       call: "اتصال",
       whatsapp: "واتساب",
+      copy: "نسخ",
+      copied: "تم النسخ",
+      sendTo: "إرسال إلى",
       fullName: "الاسم الكامل",
       fullNamePlaceholder: "أدخل اسمك الكامل",
       phone: "رقم الهاتف",
@@ -136,6 +184,7 @@ export const translations = {
       whatsappPhone: "الهاتف",
       whatsappService: "الخدمة",
       whatsappMessage: "التفاصيل",
+      formHint: "سيتم فتح واتساب برسالة منسّقة تتضمن بيانات طلبك.",
     },
     footer: {
       legalName:
@@ -164,6 +213,7 @@ export const translations = {
       home: "Home",
       services: "Services",
       about: "About",
+      sectors: "Business Sectors",
       contact: "Contact",
       cta: "Request Consultation",
       openMenu: "Open menu",
@@ -177,12 +227,30 @@ export const translations = {
         "Your trusted partner in Libya for sourcing modern vehicles, heavy equipment, and marine solutions from global markets — backed by professional after-sales support.",
       ctaPrimary: "Explore Our Services",
       ctaSecondary: "Contact Directly",
+      stats: [
+        {
+          value: "+100%",
+          label: "Certified Quality Standards",
+          detail: "مطابقة للمواصفات القياسية",
+        },
+        {
+          value: "3 Sectors",
+          label: "Cars • Heavy Equipment • Marine",
+          detail: "Land • Heavy • Marine",
+        },
+        {
+          value: "Direct Supply",
+          label: "From major global markets",
+          detail: "Direct Global Sourcing",
+        },
+      ],
     },
     services: {
-      eyebrow: "Business Divisions",
+      eyebrow: "Service Portfolio",
       title: "Our Services",
       description:
         "An integrated portfolio covering import, supply, rental, genuine parts, and accessories across land, heavy, and marine sectors.",
+      request: "Request this service",
       items: [
         {
           id: "01",
@@ -219,6 +287,32 @@ export const translations = {
           title: "Accessories & Upgrades",
           description:
             "A wide selection of automotive accessories and high-quality equipment upgrades.",
+        },
+      ],
+    },
+    sectors: {
+      eyebrow: "Coverage Scope",
+      title: "Business Sectors",
+      description:
+        "Three operational pillars spanning land transport, heavy equipment, and marine solutions with executive-grade precision.",
+      items: [
+        {
+          id: "land",
+          title: "Land & Commercial Sector",
+          description:
+            "Modern vehicles, rental fleets, and genuine spare parts for enterprises and individuals.",
+        },
+        {
+          id: "heavy",
+          title: "Industrial & Construction Sector",
+          description:
+            "Heavy machinery and equipment for major projects and field operations.",
+        },
+        {
+          id: "marine",
+          title: "Marine & Leisure Sector",
+          description:
+            "Jet skis, marine vehicles, and related accessories for recreational and professional use.",
         },
       ],
     },
@@ -271,6 +365,9 @@ export const translations = {
       phoneLabel: "Phone / WhatsApp",
       call: "Call",
       whatsapp: "WhatsApp",
+      copy: "Copy",
+      copied: "Copied",
+      sendTo: "Send to",
       fullName: "Full Name",
       fullNamePlaceholder: "Enter your full name",
       phone: "Phone Number",
@@ -291,6 +388,8 @@ export const translations = {
       whatsappPhone: "Phone",
       whatsappService: "Service",
       whatsappMessage: "Details",
+      formHint:
+        "WhatsApp will open with a formatted message containing your request.",
     },
     footer: {
       legalName:
@@ -314,11 +413,13 @@ export type TranslationDictionary = (typeof translations)[Locale];
 
 export const PHONES = [
   {
+    id: "primary",
     display: "+218 91-5904640",
     tel: "+218915904640",
     wa: "218915904640",
   },
   {
+    id: "secondary",
     display: "+218 91-0660012",
     tel: "+218910660012",
     wa: "218910660012",

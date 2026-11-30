@@ -22,6 +22,9 @@ interface AppContextValue {
   theme: Theme;
   dir: "rtl" | "ltr";
   t: TranslationDictionary;
+  selectedService: string;
+  setSelectedService: (serviceId: string) => void;
+  requestService: (serviceId: string) => void;
   setLocale: (locale: Locale) => void;
   toggleLocale: () => void;
   toggleTheme: () => void;
@@ -44,6 +47,7 @@ function applyDocumentState(locale: Locale, theme: Theme) {
 export function AppProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("ar");
   const [theme, setTheme] = useState<Theme>("light");
+  const [selectedService, setSelectedService] = useState("");
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -57,7 +61,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         : prefersDark
           ? "dark"
           : "light";
-    const nextLocale = storedLocale === "en" || storedLocale === "ar" ? storedLocale : "ar";
+    const nextLocale =
+      storedLocale === "en" || storedLocale === "ar" ? storedLocale : "ar";
 
     setTheme(nextTheme);
     setLocaleState(nextLocale);
@@ -85,17 +90,40 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   }, []);
 
+  const requestService = useCallback((serviceId: string) => {
+    setSelectedService(serviceId);
+    const el = document.getElementById("contact");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.setTimeout(() => {
+      const select = document.getElementById("service") as HTMLSelectElement | null;
+      select?.focus();
+    }, 450);
+  }, []);
+
   const value = useMemo<AppContextValue>(
     () => ({
       locale,
       theme,
       dir: translations[locale].dir,
       t: translations[locale],
+      selectedService,
+      setSelectedService,
+      requestService,
       setLocale,
       toggleLocale,
       toggleTheme,
     }),
-    [locale, theme, setLocale, toggleLocale, toggleTheme],
+    [
+      locale,
+      theme,
+      selectedService,
+      requestService,
+      setLocale,
+      toggleLocale,
+      toggleTheme,
+    ],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
