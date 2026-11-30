@@ -9,12 +9,12 @@ import {
   Settings2,
   Sparkles,
   Tractor,
-  Waves,
+  Bike,
   type LucideIcon,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
-const ICONS: LucideIcon[] = [Car, KeyRound, Tractor, Waves, Settings2, Sparkles];
+const ICONS: LucideIcon[] = [Car, KeyRound, Tractor, Bike, Settings2, Sparkles];
 
 export function Services() {
   const { t, locale, requestService } = useApp();

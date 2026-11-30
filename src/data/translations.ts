@@ -34,8 +34,8 @@ export const translations = {
         },
         {
           value: "4 قطاعات",
-          label: "سيارات • ثقيل • بحري • قطع غيار",
-          detail: "Cars • Heavy • Marine • Parts",
+          label: "سيارات • معدات ثقيلة • دراجات نارية وبحرية • قطع غيار",
+          detail: "Cars • Heavy • Motorcycles & Marine • Parts",
           ltr: false,
         },
         {
@@ -73,9 +73,9 @@ export const translations = {
         },
         {
           id: "04",
-          title: "موطوات البحر والمركبات البحرية",
+          title: "الدراجات النارية والدراجات النارية البحرية",
           description:
-            "توفير الدراجات المائية (الجات سكي) ووسائل النقل البحري الترفيهية والمهنية.",
+            "استيراد وتوفير مختلف أنواع الدراجات النارية (الموطوات) والدراجات النارية البحرية (الجات سكي) بأحدث الموديلات والمواصفات.",
         },
         {
           id: "05",
@@ -95,7 +95,7 @@ export const translations = {
       eyebrow: "نطاق التغطية",
       title: "القطاعات",
       description:
-        "أربعة قطاعات تشغيلية تغطي السيارات، المعدات الثقيلة، الدراجات النارية البحرية، وقطع الغيار والكماليات.",
+        "أربعة قطاعات تشغيلية تغطي السيارات، المعدات الثقيلة، الدراجات النارية والدراجات النارية البحرية، وقطع الغيار والكماليات.",
       items: [
         {
           id: "cars",
@@ -111,9 +111,9 @@ export const translations = {
         },
         {
           id: "marine",
-          title: "الدراجات النارية البحرية",
+          title: "الدراجات النارية والدراجات النارية البحرية",
           description:
-            "توفير موطوات البحر والمركبات البحرية الترفيهية والمهنية.",
+            "استيراد وتوفير مختلف أنواع الدراجات النارية (الموطوات) والدراجات النارية البحرية (الجات سكي) بأحدث الموديلات والمواصفات.",
         },
         {
           id: "parts",
@@ -139,7 +139,8 @@ export const translations = {
         },
         {
           title: "تغطية شاملة عبر أربعة قطاعات",
-          description: "سيارات، معدات ثقيلة، مركبات بحرية، وقطع غيار وكماليات.",
+          description:
+            "سيارات، معدات ثقيلة، دراجات نارية وبحرية، وقطع غيار وكماليات.",
         },
       ],
     },
@@ -243,8 +244,8 @@ export const translations = {
         },
         {
           value: "4 Sectors",
-          label: "Cars • Heavy • Marine • Parts",
-          detail: "سيارات • ثقيل • بحري • قطع غيار",
+          label: "Cars • Heavy • Motorcycles & Marine • Parts",
+          detail: "سيارات • معدات ثقيلة • دراجات نارية وبحرية • قطع غيار",
           ltr: false,
         },
         {
@@ -282,9 +283,9 @@ export const translations = {
         },
         {
           id: "04",
-          title: "Jet Skis & Marine Vehicles",
+          title: "Motorcycles & Marine Watercraft",
           description:
-            "Providing jet skis and recreational and professional marine transportation means.",
+            "Importing and supplying a wide range of street/sport motorcycles and marine jet skis with the latest models and specifications.",
         },
         {
           id: "05",
@@ -304,7 +305,7 @@ export const translations = {
       eyebrow: "Coverage Scope",
       title: "Sectors",
       description:
-        "Four operational sectors covering cars, heavy machinery, marine watercraft, and spare parts & accessories.",
+        "Four operational sectors covering cars, heavy machinery, motorcycles & marine watercraft, and spare parts & accessories.",
       items: [
         {
           id: "cars",
@@ -320,9 +321,9 @@ export const translations = {
         },
         {
           id: "marine",
-          title: "Jet Skis / Marine Watercraft",
+          title: "Motorcycles & Marine Watercraft",
           description:
-            "Providing jet skis and recreational and professional marine vehicles.",
+            "Importing and supplying a wide range of street/sport motorcycles and marine jet skis with the latest models and specifications.",
         },
         {
           id: "parts",
@@ -351,7 +352,7 @@ export const translations = {
         {
           title: "Full Coverage Across Four Sectors",
           description:
-            "Cars, heavy machinery, marine vehicles, and spare parts & accessories.",
+            "Cars, heavy machinery, motorcycles & marine watercraft, and spare parts & accessories.",
         },
       ],
     },

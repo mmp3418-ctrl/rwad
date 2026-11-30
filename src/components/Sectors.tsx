@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Car, Settings2, Ship, Tractor } from "lucide-react";
+import { Bike, Car, Settings2, Tractor } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
-const ICONS = [Car, Tractor, Ship, Settings2];
+const ICONS = [Car, Tractor, Bike, Settings2];
 const ACCENTS = ["#0B2D5B", "#C0C6CC", "#8B0000", "#0B2D5B"];
 
 export function Sectors() {
