@@ -13,7 +13,7 @@ export function About() {
     <>
       <section className="relative scroll-mt-24 bg-[#F8FAFC] py-16 dark:bg-[#061121] md:py-20">
         <div className="section-pad">
-          <div className="container-max relative overflow-hidden border border-[#E2E8F0] bg-[#0B2D5B] shadow-xl dark:border-[#C0C6CC]/20">
+          <div className="on-dark container-max relative overflow-hidden border border-[#E2E8F0] bg-[#0B2D5B] shadow-xl dark:border-[#C0C6CC]/20">
             <div className="blueprint-grid absolute inset-0 opacity-25" aria-hidden />
             <div
               className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_15%,rgba(139,0,0,0.22),transparent_45%),radial-gradient(ellipse_at_10%_85%,rgba(192,198,204,0.14),transparent_40%)]"
@@ -21,13 +21,13 @@ export function About() {
             />
             <div className="relative p-8 md:p-10">
               <div className="mb-10 max-w-3xl">
-                <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#C0C6CC] uppercase">
+                <p className="text-on-dark-muted mb-3 text-xs font-bold tracking-[0.18em] uppercase">
                   {t.standards.eyebrow}
                 </p>
-                <h2 className="font-display text-3xl font-extrabold tracking-tight text-white md:text-4xl">
+                <h2 className="font-display text-on-dark text-3xl font-extrabold tracking-tight md:text-4xl">
                   {t.standards.title}
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-200 md:text-lg">
+                <p className="text-on-dark-body mt-4 text-base leading-relaxed md:text-lg">
                   {t.standards.description}
                 </p>
               </div>
@@ -47,12 +47,12 @@ export function About() {
                       <Icon
                         size={22}
                         strokeWidth={1.5}
-                        className="relative z-[1] mb-5 text-[#C0C6CC]"
+                        className="text-on-dark-muted relative z-[1] mb-5"
                       />
-                      <h3 className="relative z-[1] text-base font-bold leading-snug text-white md:text-lg">
+                      <h3 className="text-on-dark relative z-[1] text-base font-bold leading-snug md:text-lg">
                         {pillar.title}
                       </h3>
-                      <p className="relative z-[1] mt-3 text-sm leading-relaxed text-slate-200">
+                      <p className="text-on-dark-body relative z-[1] mt-3 text-sm leading-relaxed">
                         {pillar.description}
                       </p>
                     </motion.div>

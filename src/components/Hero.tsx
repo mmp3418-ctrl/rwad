@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pt-24 md:pt-28"
+      className="on-dark relative flex min-h-[100svh] flex-col justify-end overflow-hidden pt-24 md:pt-28"
     >
       <div
         className="absolute inset-0 scale-105 bg-cover bg-center"
@@ -40,7 +40,7 @@ export function Hero() {
             className="mb-6 inline-flex items-center gap-3 border border-white/20 bg-white/5 px-3.5 py-2 backdrop-blur-md"
           >
             <span className="h-1.5 w-1.5 shrink-0 bg-[#8B0000]" />
-            <span className="text-xs font-semibold tracking-wide text-[#C0C6CC]">
+            <span className="text-on-dark-muted text-xs font-semibold tracking-wide">
               {t.hero.badge}
             </span>
           </motion.div>
@@ -49,7 +49,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.05 }}
-            className="font-display max-w-[18ch] text-[2.15rem] font-extrabold leading-[1.2] tracking-tight text-white sm:max-w-none sm:text-5xl md:text-6xl lg:text-[3.85rem] lg:leading-[1.18]"
+            className="font-display text-on-dark max-w-[18ch] text-[2.15rem] font-extrabold leading-[1.2] tracking-tight sm:max-w-none sm:text-5xl md:text-6xl lg:text-[3.85rem] lg:leading-[1.18]"
           >
             {t.hero.title}
           </motion.h1>
@@ -58,7 +58,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="mt-5 max-w-3xl text-lg font-semibold leading-relaxed text-[#C0C6CC] sm:text-xl md:mt-6 md:text-2xl"
+            className="text-on-dark-muted mt-5 max-w-3xl text-lg font-semibold leading-relaxed sm:text-xl md:mt-6 md:text-2xl"
           >
             {t.hero.subtitle}
           </motion.p>
@@ -67,7 +67,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.15 }}
-            className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg"
+            className="text-on-dark-body mt-5 max-w-2xl text-base leading-relaxed sm:text-lg"
           >
             {t.hero.description}
           </motion.p>
@@ -102,7 +102,7 @@ export function Hero() {
                 key={stat.value}
                 className="flex flex-col gap-1.5 px-5 py-5 md:px-7 md:py-6"
               >
-                <span className="text-2xl font-extrabold tracking-tight text-white md:text-3xl">
+                <span className="text-on-dark text-2xl font-extrabold tracking-tight md:text-3xl">
                   {stat.ltr ? (
                     <span dir="ltr" className="ltr-num">
                       {stat.value}
@@ -111,10 +111,12 @@ export function Hero() {
                     stat.value
                   )}
                 </span>
-                <span className="text-sm font-semibold leading-snug text-[#C0C6CC]">
+                <span className="text-on-dark-muted text-sm font-semibold leading-snug">
                   {stat.label}
                 </span>
-                <span className="text-xs text-slate-400">{stat.detail}</span>
+                <span className="text-on-dark-body text-xs opacity-80">
+                  {stat.detail}
+                </span>
               </div>
             ))}
           </div>

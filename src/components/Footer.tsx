@@ -16,7 +16,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0B2D5B] text-[#C0C6CC]">
+    <footer className="on-dark relative overflow-hidden border-t border-white/10 bg-[#0B2D5B]">
       <div
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(192,198,204,0.12),transparent_45%),radial-gradient(ellipse_at_90%_100%,rgba(139,0,0,0.18),transparent_40%)]"
         aria-hidden
@@ -26,16 +26,16 @@ export function Footer() {
       <div className="section-pad relative py-14 md:py-16">
         <div className="container-max grid gap-10 md:grid-cols-[1.4fr_0.8fr_1fr]">
           <div>
-            <p className="mb-3 text-sm font-bold tracking-wide text-white">
+            <p className="text-on-dark mb-3 text-sm font-bold tracking-wide">
               {locale === "ar" ? "رواد عالم السيارات" : "Rowad Alam Al-Sayarat"}
             </p>
-            <p className="max-w-md text-sm leading-relaxed text-[#C0C6CC]">
+            <p className="text-on-dark-muted max-w-md text-sm leading-relaxed">
               {t.footer.legalName}
             </p>
           </div>
 
           <div>
-            <h3 className="mb-4 text-xs font-bold tracking-[0.16em] text-white uppercase">
+            <h3 className="text-on-dark mb-4 text-xs font-bold tracking-[0.16em] uppercase">
               {t.footer.quickLinks}
             </h3>
             <ul className="space-y-2.5">
@@ -43,7 +43,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-[#C0C6CC] transition-colors hover:text-white"
+                    className="text-on-dark-muted text-sm transition-colors hover:!text-white"
                   >
                     {link.label}
                   </a>
@@ -53,13 +53,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-xs font-bold tracking-[0.16em] text-white uppercase">
+            <h3 className="text-on-dark mb-4 text-xs font-bold tracking-[0.16em] uppercase">
               {t.footer.contactInfo}
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#C0C6CC]">
+            <ul className="text-on-dark-muted space-y-2.5 text-sm">
               {PHONES.map((phone) => (
                 <li key={phone.tel}>
-                  <a href={`tel:${phone.tel}`} className="hover:text-white">
+                  <a href={`tel:${phone.tel}`} className="hover:!text-white">
                     <PhoneNumber value={phone.display} />
                   </a>
                 </li>
@@ -70,7 +70,7 @@ export function Footer() {
         </div>
 
         <div className="container-max mt-12 border-t border-white/10 pt-6">
-          <p className="text-xs text-[#C0C6CC]/90">
+          <p className="text-on-dark-muted text-xs opacity-90">
             © {year} {t.footer.legalName}. {t.footer.rights}.
           </p>
         </div>

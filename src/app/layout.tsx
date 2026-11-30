@@ -54,7 +54,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="bg-[#F8FAFC] text-[#1E293B] antialiased dark:bg-[#061121] dark:text-[#E2E8F0]"
+        className="antialiased"
         data-locale="ar"
         data-theme="light"
         suppressHydrationWarning

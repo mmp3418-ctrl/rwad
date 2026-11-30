@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* Tailwind v4: required so dark: utilities respond to <html class="dark"> */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
@@ -11,24 +12,32 @@
   --color-crimson: #8b0000;
 }
 
-/* ── Light ── */
+/* ═══════════ Light Mode ═══════════ */
 :root {
-  --bg: #f8fafc;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #0b2d5b;
+  --text-body: #1e293b;
+  --text-muted: #475569;
+  --border-subtle: #cbd5e1;
+
+  --bg: var(--bg-page);
   --bg-alt: #f1f5f9;
-  --card: #ffffff;
-  --text: #1e293b;
-  --heading: #0b2d5b;
-  --muted: #475569;
+  --card: var(--bg-card);
+  --text: var(--text-body);
+  --heading: var(--text-primary);
+  --muted: var(--text-muted);
   --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border-strong: var(--border-subtle);
+
   --nav-bg: rgb(255 255 255 / 0.75);
   --nav-border: rgb(226 232 240 / 0.7);
-  --nav-text: #0b2d5b;
-  --nav-link: #1e293b;
+
   --input-bg: #ffffff;
   --input-text: #0f172a;
   --input-border: #cbd5e1;
   --input-ph: #64748b;
+
   --grid: rgb(11 45 91 / 0.045);
   --glow-n: rgb(11 45 91 / 0.1);
   --glow-c: rgb(139 0 0 / 0.07);
@@ -37,24 +46,33 @@
   color-scheme: light;
 }
 
-/* ── Dark ── */
+/* ═══════════ Dark Mode ═══════════ */
+.dark,
 html.dark {
-  --bg: #061121;
+  --bg-page: #061121;
+  --bg-card: #0b1b33;
+  --text-primary: #ffffff;
+  --text-body: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --border-subtle: rgba(192, 198, 204, 0.2);
+
+  --bg: var(--bg-page);
   --bg-alt: #071525;
-  --card: #0b1b33;
-  --text: #e2e8f0;
-  --heading: #ffffff;
-  --muted: #cbd5e1;
-  --border: rgb(192 198 204 / 0.25);
-  --border-strong: rgb(192 198 204 / 0.38);
+  --card: var(--bg-card);
+  --text: var(--text-body);
+  --heading: var(--text-primary);
+  --muted: var(--text-muted);
+  --border: var(--border-subtle);
+  --border-strong: rgba(192, 198, 204, 0.38);
+
   --nav-bg: rgb(6 17 33 / 0.75);
-  --nav-border: rgb(192 198 204 / 0.2);
-  --nav-text: #ffffff;
-  --nav-link: #e2e8f0;
+  --nav-border: rgba(192, 198, 204, 0.2);
+
   --input-bg: #081222;
   --input-text: #ffffff;
-  --input-border: rgb(192 198 204 / 0.32);
+  --input-border: rgba(192, 198, 204, 0.32);
   --input-ph: #94a3b8;
+
   --grid: rgb(192 198 204 / 0.04);
   --glow-n: rgb(11 45 91 / 0.4);
   --glow-c: rgb(139 0 0 / 0.18);
@@ -78,8 +96,8 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--bg-page);
+  color: var(--text-body);
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
@@ -100,57 +118,76 @@ body[data-locale="ar"] .font-display {
   font-family: var(--font-display);
 }
 
-h1,
-h2,
-h3,
-h4 {
-  color: var(--heading);
-}
-
-p,
-li,
-label,
-legend,
-dd,
-dt {
-  color: inherit;
-}
+/*
+  CRITICAL: Do NOT set color on h1–h4 / p globally.
+  Unlayered element rules beat Tailwind utilities in v4 and force
+  navy text onto dark hero/navy banners in Light Mode.
+*/
 
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* Semantic typography — always pair light + dark */
+/* Theme-aware text for LIGHT page surfaces (white/slate cards) */
 .t-heading {
-  color: #0b2d5b;
+  color: #0b2d5b !important;
 }
 
+.dark .t-heading,
 html.dark .t-heading {
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
 .t-body {
-  color: #1e293b;
+  color: #1e293b !important;
 }
 
+.dark .t-body,
 html.dark .t-body {
-  color: #e2e8f0;
+  color: #e2e8f0 !important;
 }
 
 .t-muted {
-  color: #475569;
+  color: #475569 !important;
 }
 
+.dark .t-muted,
 html.dark .t-muted {
-  color: #cbd5e1;
+  color: #cbd5e1 !important;
 }
 
-.t-silver {
-  color: #c0c6cc;
+/*
+  Always-light text for permanently dark surfaces
+  (Hero, navy banners, Footer) — independent of theme.
+*/
+.on-dark,
+.on-dark h1,
+.on-dark h2,
+.on-dark h3,
+.on-dark h4,
+.on-dark p,
+.on-dark span,
+.on-dark a,
+.on-dark li,
+.on-dark dt,
+.on-dark dd {
+  color: inherit;
 }
 
-/* Glass navbar surface */
+.text-on-dark {
+  color: #ffffff !important;
+}
+
+.text-on-dark-muted {
+  color: #c0c6cc !important;
+}
+
+.text-on-dark-body {
+  color: #e2e8f0 !important;
+}
+
+/* Glass navbar */
 .nav-glass {
   background: var(--nav-bg);
   border-bottom: 1px solid var(--nav-border);
@@ -250,7 +287,6 @@ html.dark .nav-glass {
   color: var(--input-text);
 }
 
-/* Shimmer */
 @keyframes shimmer-sweep {
   0% {
     transform: translateX(-130%) skewX(-16deg);
@@ -300,7 +336,6 @@ html.dark .shimmer-card::after {
   );
 }
 
-/* Logo plate — Navbar only */
 .logo-plate {
   display: inline-flex;
   align-items: center;
@@ -343,14 +378,13 @@ html.dark .logo-plate {
   object-fit: contain;
 }
 
-/* Explicit button utilities */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   background: #8b0000;
-  color: #ffffff;
+  color: #ffffff !important;
   font-weight: 700;
   padding: 0.85rem 1.4rem;
   transition: all 0.25s ease;
@@ -367,7 +401,7 @@ html.dark .logo-plate {
   justify-content: center;
   gap: 0.5rem;
   background: transparent;
-  color: #ffffff;
+  color: #ffffff !important;
   border: 1px solid rgb(192 198 204 / 0.7);
   font-weight: 700;
   padding: 0.85rem 1.4rem;
@@ -386,7 +420,7 @@ html.dark .logo-plate {
   justify-content: center;
   width: 100%;
   background: #0b2d5b;
-  color: #ffffff;
+  color: #ffffff !important;
   font-weight: 700;
   padding: 0.9rem 1.25rem;
   transition: all 0.25s ease;
