@@ -10,9 +10,8 @@ export const translations = {
     },
     nav: {
       home: "الرئيسية",
+      sectors: "القطاعات",
       services: "خدماتنا",
-      about: "عن الشركة",
-      sectors: "قطاعات الأعمال",
       contact: "تواصل معنا",
       cta: "اطلب استشارة",
       openMenu: "فتح القائمة",
@@ -31,16 +30,19 @@ export const translations = {
           value: "+100%",
           label: "مطابقة للمواصفات القياسية",
           detail: "Certified Quality Standards",
+          ltr: true,
         },
         {
-          value: "3 قطاعات",
-          label: "سيارات • معدات ثقيلة • مركبات بحرية",
-          detail: "Land • Heavy • Marine",
+          value: "4 قطاعات",
+          label: "سيارات • ثقيل • بحري • قطع غيار",
+          detail: "Cars • Heavy • Marine • Parts",
+          ltr: false,
         },
         {
           value: "توريد مباشر",
           label: "من كبرى الأسواق العالمية",
           detail: "Direct Global Sourcing",
+          ltr: false,
         },
       ],
     },
@@ -48,7 +50,7 @@ export const translations = {
       eyebrow: "منظومة الخدمات",
       title: "خدماتنا",
       description:
-        "منظومة متكاملة تغطي الاستيراد والتوريد والتأجير وقطع الغيار والكماليات عبر القطاعات البرية والثقيلة والبحرية.",
+        "منظومة متكاملة تغطي الاستيراد والتوريد والتأجير وقطع الغيار والكماليات عبر أربعة قطاعات أساسية.",
       request: "اطلب هذه الخدمة",
       items: [
         {
@@ -91,27 +93,33 @@ export const translations = {
     },
     sectors: {
       eyebrow: "نطاق التغطية",
-      title: "قطاعات الأعمال",
+      title: "القطاعات",
       description:
-        "ثلاث ركائز تشغيلية تغطي النقل البري، المعدات الثقيلة، والحلول البحرية بمعايير مؤسسية دقيقة.",
+        "أربعة قطاعات تشغيلية تغطي السيارات، المعدات الثقيلة، الدراجات النارية البحرية، وقطع الغيار والكماليات.",
       items: [
         {
-          id: "land",
-          title: "القطاع البري والتجاري",
+          id: "cars",
+          title: "السيارات",
           description:
-            "سيارات حديثة، أساطيل تأجير، وقطع غيار أصلية للمؤسسات والأفراد.",
+            "استيراد وبيع وتأجير السيارات بمختلف فئاتها.",
         },
         {
           id: "heavy",
-          title: "القطاع الصناعي والإنشائي",
+          title: "المعدات الثقيلة",
           description:
-            "آلات ومعدات ثقيلة للمشاريع الكبرى ومتطلبات التشغيل الميداني.",
+            "توريد الآلات والمعدات الثقيلة للمشاريع والإنشاءات.",
         },
         {
           id: "marine",
-          title: "القطاع البحري والترفيهي",
+          title: "الدراجات النارية البحرية",
           description:
-            "موطوات البحر (الجات سكي) ووسائل النقل البحري وكمالياتها.",
+            "توفير موطوات البحر والمركبات البحرية الترفيهية والمهنية.",
+        },
+        {
+          id: "parts",
+          title: "قطع الغيار والكماليات",
+          description:
+            "توفير قطع الغيار الأصلية وكماليات النقل بمختلف أنواعها.",
         },
       ],
     },
@@ -130,8 +138,8 @@ export const translations = {
           description: "اختيار دقيق وفق معايير الجودة والمتطلبات التشغيلية.",
         },
         {
-          title: "تغطية شاملة: بري، ثقيل، وبحري",
-          description: "حلول متكاملة عبر قطاعات النقل والمعدات والبحر.",
+          title: "تغطية شاملة عبر أربعة قطاعات",
+          description: "سيارات، معدات ثقيلة، مركبات بحرية، وقطع غيار وكماليات.",
         },
       ],
     },
@@ -147,7 +155,7 @@ export const translations = {
       ],
       profileLabel: "الملف المؤسسي",
       sectorsLabel: "القطاعات",
-      sectorsValue: "بري / ثقيل / بحري",
+      sectorsValue: "4 قطاعات",
     },
     contact: {
       eyebrow: "قنوات الاتصال",
@@ -211,9 +219,8 @@ export const translations = {
     },
     nav: {
       home: "Home",
+      sectors: "Sectors",
       services: "Services",
-      about: "About",
-      sectors: "Business Sectors",
       contact: "Contact",
       cta: "Request Consultation",
       openMenu: "Open menu",
@@ -232,16 +239,19 @@ export const translations = {
           value: "+100%",
           label: "Certified Quality Standards",
           detail: "مطابقة للمواصفات القياسية",
+          ltr: true,
         },
         {
-          value: "3 Sectors",
-          label: "Cars • Heavy Equipment • Marine",
-          detail: "Land • Heavy • Marine",
+          value: "4 Sectors",
+          label: "Cars • Heavy • Marine • Parts",
+          detail: "سيارات • ثقيل • بحري • قطع غيار",
+          ltr: false,
         },
         {
           value: "Direct Supply",
           label: "From major global markets",
           detail: "Direct Global Sourcing",
+          ltr: false,
         },
       ],
     },
@@ -249,7 +259,7 @@ export const translations = {
       eyebrow: "Service Portfolio",
       title: "Our Services",
       description:
-        "An integrated portfolio covering import, supply, rental, genuine parts, and accessories across land, heavy, and marine sectors.",
+        "An integrated portfolio covering import, supply, rental, genuine parts, and accessories across four core sectors.",
       request: "Request this service",
       items: [
         {
@@ -292,27 +302,33 @@ export const translations = {
     },
     sectors: {
       eyebrow: "Coverage Scope",
-      title: "Business Sectors",
+      title: "Sectors",
       description:
-        "Three operational pillars spanning land transport, heavy equipment, and marine solutions with executive-grade precision.",
+        "Four operational sectors covering cars, heavy machinery, marine watercraft, and spare parts & accessories.",
       items: [
         {
-          id: "land",
-          title: "Land & Commercial Sector",
+          id: "cars",
+          title: "Cars",
           description:
-            "Modern vehicles, rental fleets, and genuine spare parts for enterprises and individuals.",
+            "Importing, selling, and renting cars across all categories.",
         },
         {
           id: "heavy",
-          title: "Industrial & Construction Sector",
+          title: "Heavy Machinery",
           description:
-            "Heavy machinery and equipment for major projects and field operations.",
+            "Supplying heavy machinery and equipment for projects and construction.",
         },
         {
           id: "marine",
-          title: "Marine & Leisure Sector",
+          title: "Jet Skis / Marine Watercraft",
           description:
-            "Jet skis, marine vehicles, and related accessories for recreational and professional use.",
+            "Providing jet skis and recreational and professional marine vehicles.",
+        },
+        {
+          id: "parts",
+          title: "Spare Parts & Accessories",
+          description:
+            "Supplying genuine spare parts and transportation accessories of all types.",
         },
       ],
     },
@@ -333,9 +349,9 @@ export const translations = {
             "Precise selection aligned with quality benchmarks and operational requirements.",
         },
         {
-          title: "Comprehensive Land, Heavy & Marine Coverage",
+          title: "Full Coverage Across Four Sectors",
           description:
-            "Integrated solutions spanning transport, heavy equipment, and marine sectors.",
+            "Cars, heavy machinery, marine vehicles, and spare parts & accessories.",
         },
       ],
     },
@@ -351,7 +367,7 @@ export const translations = {
       ],
       profileLabel: "Corporate Profile",
       sectorsLabel: "Sectors",
-      sectorsValue: "Land / Heavy / Marine",
+      sectorsValue: "4 Sectors",
     },
     contact: {
       eyebrow: "Communication Channels",

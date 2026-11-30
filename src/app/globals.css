@@ -1,78 +1,59 @@
 @import "tailwindcss";
 
-/* Ensure dark: utilities respond to <html class="dark"> */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-arabic: var(--font-cairo), "Tahoma", sans-serif;
+  --font-arabic: var(--font-ibm-plex-arabic), var(--font-tajawal), "Tahoma", sans-serif;
+  --font-display: var(--font-tajawal), var(--font-ibm-plex-arabic), sans-serif;
   --font-latin: var(--font-plus-jakarta), "Segoe UI", sans-serif;
   --color-navy: #0b2d5b;
-  --color-navy-deep: #050c18;
   --color-silver: #c0c6cc;
   --color-crimson: #8b0000;
 }
 
-/* ═══════════ LIGHT MODE ═══════════ */
+/* ── Light ── */
 :root {
-  --navy: #0b2d5b;
-  --silver: #c0c6cc;
-  --crimson: #8b0000;
-
-  --bg: #f4f6f9;
-  --bg-elevated: #ffffff;
-  --bg-muted: #e8edf3;
-
+  --bg: #f8fafc;
+  --bg-alt: #f1f5f9;
+  --card: #ffffff;
   --text: #1e293b;
-  --text-heading: #0b2d5b;
-  --text-muted: #334155;
-  --text-faint: #475569;
-
-  --border: #d8dee8;
-  --border-strong: #c0c6cc;
-
-  --nav-bg: rgb(255 255 255 / 0.92);
-  --card-shadow: 0 14px 40px rgb(15 23 42 / 0.07);
-
+  --heading: #0b2d5b;
+  --muted: #334155;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --nav-bg: rgb(255 255 255 / 0.94);
   --input-bg: #ffffff;
   --input-text: #0f172a;
   --input-border: #cbd5e1;
-  --input-placeholder: #64748b;
-
-  --grid-line: rgb(11 45 91 / 0.05);
-  --glow-navy: rgb(11 45 91 / 0.12);
-  --glow-crimson: rgb(139 0 0 / 0.08);
-  --glow-silver: rgb(192 198 204 / 0.35);
-
+  --input-ph: #64748b;
+  --grid: rgb(11 45 91 / 0.045);
+  --glow-n: rgb(11 45 91 / 0.1);
+  --glow-c: rgb(139 0 0 / 0.07);
+  --glow-s: rgb(192 198 204 / 0.28);
+  --shadow: 0 12px 36px rgb(15 23 42 / 0.06);
   color-scheme: light;
 }
 
-/* ═══════════ DARK MODE ═══════════ */
+/* ── Dark ── */
 html.dark {
-  --bg: #050c18;
-  --bg-elevated: #0a1628;
-  --bg-muted: #0f1f36;
-
+  --bg: #061121;
+  --bg-alt: #071525;
+  --card: #0b1b33;
   --text: #e2e8f0;
-  --text-heading: #ffffff;
-  --text-muted: #e2e8f0;
-  --text-faint: #cbd5e1;
-
-  --border: rgb(192 198 204 / 0.22);
+  --heading: #ffffff;
+  --muted: #e2e8f0;
+  --border: rgb(192 198 204 / 0.25);
   --border-strong: rgb(192 198 204 / 0.38);
-
-  --nav-bg: rgb(5 12 24 / 0.92);
-  --card-shadow: 0 18px 48px rgb(0 0 0 / 0.5);
-
+  --nav-bg: rgb(6 17 33 / 0.94);
   --input-bg: #081222;
   --input-text: #ffffff;
   --input-border: rgb(192 198 204 / 0.32);
-  --input-placeholder: #94a3b8;
-
-  --grid-line: rgb(192 198 204 / 0.045);
-  --glow-navy: rgb(11 45 91 / 0.45);
-  --glow-crimson: rgb(139 0 0 / 0.22);
-  --glow-silver: rgb(192 198 204 / 0.12);
-
+  --input-ph: #94a3b8;
+  --grid: rgb(192 198 204 / 0.04);
+  --glow-n: rgb(11 45 91 / 0.4);
+  --glow-c: rgb(139 0 0 / 0.18);
+  --glow-s: rgb(192 198 204 / 0.1);
+  --shadow: 0 16px 44px rgb(0 0 0 / 0.45);
   color-scheme: dark;
 }
 
@@ -97,7 +78,6 @@ body {
     background-color 0.3s ease,
     color 0.3s ease;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 body[data-locale="ar"] {
@@ -108,13 +88,17 @@ body[data-locale="en"] {
   font-family: var(--font-latin);
 }
 
+body[data-locale="ar"] h1,
+body[data-locale="ar"] h2,
+body[data-locale="ar"] .font-display {
+  font-family: var(--font-display);
+}
+
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-  color: var(--text-heading);
+h4 {
+  color: var(--heading);
 }
 
 a {
@@ -123,11 +107,10 @@ a {
 }
 
 ::selection {
-  background: rgb(139 0 0 / 0.3);
-  color: #ffffff;
+  background: rgb(139 0 0 / 0.28);
+  color: #fff;
 }
 
-/* Scrollbars */
 * {
   scrollbar-width: thin;
   scrollbar-color: #8b0000 #0b2d5b;
@@ -135,7 +118,6 @@ a {
 
 *::-webkit-scrollbar {
   width: 10px;
-  height: 10px;
 }
 
 *::-webkit-scrollbar-track {
@@ -144,11 +126,10 @@ a {
 
 *::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #8b0000, #5c0000);
-  border: 2px solid #0b2d5b;
 }
 
 .section-pad {
-  padding-inline: clamp(1.15rem, 4vw, 5rem);
+  padding-inline: clamp(1.1rem, 4vw, 5rem);
 }
 
 .container-max {
@@ -157,7 +138,8 @@ a {
   margin-inline: auto;
 }
 
-.phone-ltr {
+.phone-ltr,
+.ltr-num {
   direction: ltr;
   unicode-bidi: isolate;
   display: inline-block;
@@ -169,20 +151,20 @@ a {
 
 .blueprint-grid {
   background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 52px 52px;
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
 }
 
 .ambient-glow {
   background:
-    radial-gradient(ellipse 60% 50% at 15% 20%, var(--glow-navy), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 85% 75%, var(--glow-crimson), transparent 55%),
-    radial-gradient(ellipse 40% 35% at 50% 50%, var(--glow-silver), transparent 70%);
+    radial-gradient(ellipse 55% 45% at 12% 18%, var(--glow-n), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 88% 78%, var(--glow-c), transparent 55%),
+    radial-gradient(ellipse 35% 30% at 50% 50%, var(--glow-s), transparent 70%);
   pointer-events: none;
 }
 
-/* ─── Form controls (bulletproof) ─── */
 .field-input {
   width: 100%;
   border: 1px solid var(--input-border);
@@ -197,13 +179,13 @@ a {
 }
 
 .field-input::placeholder {
-  color: var(--input-placeholder);
+  color: var(--input-ph);
   opacity: 1;
 }
 
 .field-input:focus {
   border-color: #8b0000;
-  box-shadow: 0 0 0 3px rgb(139 0 0 / 0.25);
+  box-shadow: 0 0 0 3px rgb(139 0 0 / 0.22);
 }
 
 .field-input option {
@@ -211,13 +193,13 @@ a {
   color: var(--input-text);
 }
 
-/* ─── Luxury shimmer sweep ─── */
+/* Shimmer */
 @keyframes shimmer-sweep {
   0% {
-    transform: translateX(-130%) skewX(-18deg);
+    transform: translateX(-130%) skewX(-16deg);
   }
   100% {
-    transform: translateX(230%) skewX(-18deg);
+    transform: translateX(230%) skewX(-16deg);
   }
 }
 
@@ -235,33 +217,33 @@ a {
   pointer-events: none;
   background: linear-gradient(
     105deg,
-    transparent 35%,
-    rgb(192 198 204 / 0.08) 45%,
-    rgb(255 255 255 / 0.28) 50%,
-    rgb(192 198 204 / 0.08) 55%,
-    transparent 65%
+    transparent 36%,
+    rgb(192 198 204 / 0.08) 46%,
+    rgb(255 255 255 / 0.26) 50%,
+    rgb(192 198 204 / 0.08) 54%,
+    transparent 64%
   );
-  transform: translateX(-130%) skewX(-18deg);
+  transform: translateX(-130%) skewX(-16deg);
   opacity: 0;
 }
 
 .shimmer-card:hover::after {
   opacity: 1;
-  animation: shimmer-sweep 0.65s ease-out forwards;
+  animation: shimmer-sweep 0.6s ease-out forwards;
 }
 
 html.dark .shimmer-card::after {
   background: linear-gradient(
     105deg,
-    transparent 35%,
-    rgb(192 198 204 / 0.1) 45%,
-    rgb(255 255 255 / 0.18) 50%,
-    rgb(192 198 204 / 0.1) 55%,
-    transparent 65%
+    transparent 36%,
+    rgb(192 198 204 / 0.1) 46%,
+    rgb(255 255 255 / 0.16) 50%,
+    rgb(192 198 204 / 0.1) 54%,
+    transparent 64%
   );
 }
 
-/* ─── Logo backdrop plates ─── */
+/* Logo plate — Navbar only */
 .logo-plate {
   display: inline-flex;
   align-items: center;
@@ -269,61 +251,31 @@ html.dark .shimmer-card::after {
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(145deg, #0b2d5b 0%, #071d3b 100%);
+  box-shadow:
+    0 6px 18px rgb(11 45 91 / 0.25),
+    inset 0 1px 0 rgb(192 198 204 / 0.22);
+  outline: 1px solid rgb(192 198 204 / 0.45);
 }
 
 .logo-plate::before {
   content: "";
   position: absolute;
   inset: -40%;
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgb(192 198 204 / 0.35),
-    transparent 58%
-  );
+  background: radial-gradient(circle at 50% 42%, rgb(192 198 204 / 0.32), transparent 58%);
   pointer-events: none;
 }
 
-.logo-plate--nav {
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.55rem;
-}
-
-.logo-plate--hero {
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 1rem;
-}
-
-.logo-plate--feature {
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 0.85rem;
-}
-
-.logo-plate--footer {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.55rem;
-}
-
-/* Light mode: deep navy plate so light/silver logo marks pop */
-:root .logo-plate {
-  background: linear-gradient(145deg, #0b2d5b 0%, #071d3b 100%);
-  box-shadow:
-    0 8px 24px rgb(11 45 91 / 0.28),
-    inset 0 1px 0 rgb(192 198 204 / 0.25);
-  outline: 1px solid rgb(192 198 204 / 0.5);
-}
-
-/* Dark mode: luminous silver-navy spotlight */
 html.dark .logo-plate {
-  background: linear-gradient(145deg, #132e54 0%, #0b2d5b 45%, #081324 100%);
+  background: linear-gradient(145deg, #132e54 0%, #0b2d5b 50%, #081324 100%);
   box-shadow:
-    0 0 28px rgb(192 198 204 / 0.18),
-    0 10px 28px rgb(0 0 0 / 0.45),
-    inset 0 1px 0 rgb(192 198 204 / 0.28);
-  outline-color: rgb(192 198 204 / 0.4);
+    0 0 22px rgb(192 198 204 / 0.16),
+    0 8px 20px rgb(0 0 0 / 0.4),
+    inset 0 1px 0 rgb(192 198 204 / 0.25);
+  outline-color: rgb(192 198 204 / 0.38);
 }
 
 .logo-img {
@@ -332,4 +284,58 @@ html.dark .logo-plate {
   width: 72%;
   height: 72%;
   object-fit: contain;
+}
+
+/* Explicit button utilities */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #8b0000;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.85rem 1.4rem;
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: #6f0000;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgb(192 198 204 / 0.7);
+  font-weight: 700;
+  padding: 0.85rem 1.4rem;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #ffffff;
+  background: rgb(255 255 255 / 0.08);
+  transform: translateY(-2px);
+}
+
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: #0b2d5b;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.9rem 1.25rem;
+  transition: all 0.25s ease;
+}
+
+.btn-navy:hover {
+  background: #8b0000;
+  transform: translateY(-2px);
 }

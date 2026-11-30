@@ -1,12 +1,23 @@
 import type { Metadata } from "next";
-import { Cairo, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  IBM_Plex_Sans_Arabic,
+  Plus_Jakarta_Sans,
+  Tajawal,
+} from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
-const cairo = Cairo({
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["400", "600", "700", "900"],
-  variable: "--font-cairo",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-plex-arabic",
+  display: "swap",
+});
+
+const tajawal = Tajawal({
+  subsets: ["arabic", "latin"],
+  weight: ["700", "800"],
+  variable: "--font-tajawal",
   display: "swap",
 });
 
@@ -32,7 +43,7 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${cairo.variable} ${plusJakarta.variable}`}
+      className={`${ibmPlexArabic.variable} ${tajawal.variable} ${plusJakarta.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -43,7 +54,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="bg-[#F4F6F9] text-[#1E293B] antialiased dark:bg-[#050C18] dark:text-[#E2E8F0]"
+        className="bg-[#F8FAFC] text-[#1E293B] antialiased dark:bg-[#061121] dark:text-[#E2E8F0]"
         data-locale="ar"
         data-theme="light"
         suppressHydrationWarning

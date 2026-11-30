@@ -1,31 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2, Globe2, ShieldCheck, Ship } from "lucide-react";
+import { CheckCircle2, Globe2, ShieldCheck, Layers } from "lucide-react";
 import { useApp } from "@/context/AppContext";
-import { Logo } from "@/components/Logo";
 
-const PILLAR_ICONS = [Globe2, ShieldCheck, Ship];
+const PILLAR_ICONS = [Globe2, ShieldCheck, Layers];
 
 export function About() {
   const { t } = useApp();
 
   return (
     <>
-      <section className="relative scroll-mt-24 bg-[#F4F6F9] py-16 dark:bg-[#050C18] md:py-20">
+      <section className="relative scroll-mt-24 bg-[#F8FAFC] py-16 dark:bg-[#061121] md:py-20">
         <div className="section-pad">
-          <div className="container-max relative overflow-hidden border border-[#D8DEE8] bg-[#0B2D5B] shadow-xl dark:border-[#C0C6CC]/15">
+          <div className="container-max relative overflow-hidden border border-[#E2E8F0] bg-[#0B2D5B] shadow-xl dark:border-[#C0C6CC]/20">
             <div className="blueprint-grid absolute inset-0 opacity-25" aria-hidden />
             <div
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(139,0,0,0.25),transparent_45%),radial-gradient(ellipse_at_10%_80%,rgba(192,198,204,0.15),transparent_40%)]"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_15%,rgba(139,0,0,0.22),transparent_45%),radial-gradient(ellipse_at_10%_85%,rgba(192,198,204,0.14),transparent_40%)]"
               aria-hidden
             />
             <div className="relative p-8 md:p-10">
               <div className="mb-10 max-w-3xl">
-                <p className="mb-3 text-xs font-bold tracking-[0.2em] text-[#C0C6CC] uppercase">
+                <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#C0C6CC] uppercase">
                   {t.standards.eyebrow}
                 </p>
-                <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">
+                <h2 className="font-display text-3xl font-extrabold tracking-tight text-white md:text-4xl">
                   {t.standards.title}
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-200 md:text-lg">
@@ -39,14 +38,10 @@ export function About() {
                   return (
                     <motion.div
                       key={pillar.title}
-                      initial={{ opacity: 0, y: 14 }}
+                      initial={{ opacity: 0, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.3 }}
-                      transition={{
-                        duration: 0.4,
-                        delay: index * 0.06,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
+                      transition={{ duration: 0.4, delay: index * 0.06 }}
                       className="shimmer-card border border-white/15 bg-white/[0.06] p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C0C6CC]/40"
                     >
                       <Icon
@@ -71,20 +66,16 @@ export function About() {
 
       <section
         id="about"
-        className="relative scroll-mt-24 overflow-hidden bg-[#F4F6F9] py-20 dark:bg-[#050C18] md:py-28"
+        className="relative scroll-mt-24 overflow-hidden bg-[#F1F5F9] py-20 dark:bg-[#061121] md:py-28"
       >
         <div className="ambient-glow absolute inset-0" aria-hidden />
         <div className="section-pad relative">
-          <div className="container-max grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div className="container-max grid items-start gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <div>
-              <div className="mb-6 flex items-center gap-4">
-                {/* LOGO FILE: public/logo.png — About emblem */}
-                <Logo size="feature" />
-                <p className="text-xs font-bold tracking-[0.2em] text-[#8B0000] uppercase">
-                  {t.about.eyebrow}
-                </p>
-              </div>
-              <h2 className="text-3xl font-black tracking-tight text-[#0B2D5B] dark:text-white md:text-4xl">
+              <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#8B0000] uppercase">
+                {t.about.eyebrow}
+              </p>
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#0B2D5B] dark:text-white md:text-4xl">
                 {t.about.title}
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#1E293B] dark:text-[#E2E8F0] md:text-lg">
@@ -107,14 +98,14 @@ export function About() {
             </div>
 
             <motion.aside
-              initial={{ opacity: 0, x: 16 }}
+              initial={{ opacity: 0, x: 14 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="shimmer-card relative overflow-hidden border border-[#D8DEE8] bg-white p-7 shadow-lg shadow-slate-900/5 dark:border-[#C0C6CC]/20 dark:bg-[#0A1628] dark:shadow-black/40 md:p-8"
+              transition={{ duration: 0.45 }}
+              className="shimmer-card relative overflow-hidden border border-[#E2E8F0] bg-white p-7 shadow-[var(--shadow)] dark:border-[#C0C6CC]/25 dark:bg-[#0B1B33] md:p-8"
             >
               <div className="absolute inset-x-0 top-0 h-1 bg-[#8B0000]" />
-              <p className="relative z-[1] text-xs font-bold tracking-[0.18em] text-[#475569] uppercase dark:text-[#C0C6CC]">
+              <p className="relative z-[1] text-xs font-bold tracking-[0.16em] text-[#475569] uppercase dark:text-[#C0C6CC]">
                 {t.about.profileLabel}
               </p>
               <p className="relative z-[1] mt-5 text-xl font-bold leading-snug text-[#0B2D5B] dark:text-white">
