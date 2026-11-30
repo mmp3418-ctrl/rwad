@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-arabic: var(--font-cairo), "Tahoma", sans-serif;
+  --font-latin: var(--font-plus-jakarta), "Segoe UI", sans-serif;
+  --color-navy: #0b2d5b;
+  --color-navy-deep: #061326;
+  --color-silver: #c0c6cc;
+  --color-crimson: #8b0000;
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+}
+
+:root {
+  --navy: #0b2d5b;
+  --navy-deep: #061326;
+  --silver: #c0c6cc;
+  --crimson: #8b0000;
+  --surface: #f8fafc;
+  --surface-elevated: #ffffff;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --border: color-mix(in srgb, #c0c6cc 45%, transparent);
+  --accent: #8b0000;
+  --nav-bg: color-mix(in srgb, #ffffff 82%, transparent);
+  --hero-overlay: linear-gradient(
+    115deg,
+    color-mix(in srgb, #0b2d5b 88%, transparent) 0%,
+    color-mix(in srgb, #061326 75%, transparent) 100%
+  );
+  --card-glass: color-mix(in srgb, #ffffff 92%, transparent);
+  --shadow-soft: 0 18px 50px color-mix(in srgb, #0b2d5b 10%, transparent);
+}
+
+.dark {
+  --surface: #061326;
+  --surface-elevated: color-mix(in srgb, #0b2d5b 30%, #061326);
+  --ink: #f1f5f9;
+  --ink-muted: #c0c6cc;
+  --border: color-mix(in srgb, #c0c6cc 28%, transparent);
+  --accent: #8b0000;
+  --nav-bg: color-mix(in srgb, #061326 78%, transparent);
+  --card-glass: color-mix(in srgb, #0b2d5b 30%, transparent);
+  --shadow-soft: 0 22px 60px color-mix(in srgb, #000000 45%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--ink);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body[data-locale="ar"] {
+  font-family: var(--font-arabic);
+}
+
+body[data-locale="en"] {
+  font-family: var(--font-latin);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: color-mix(in srgb, #8b0000 28%, transparent);
+  color: var(--ink);
+}
+
+.engineering-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, #c0c6cc 18%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, #c0c6cc 18%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.metallic-divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, #c0c6cc 70%, transparent),
+    transparent
+  );
+}
+
+.section-pad {
+  padding-inline: clamp(1.25rem, 4vw, 5rem);
+}
+
+.container-max {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.phone-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+.field-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.field-input:focus {
+  border-color: color-mix(in srgb, var(--crimson) 70%, var(--border));
+}
+
+.field-input::placeholder {
+  color: color-mix(in srgb, var(--ink-muted) 75%, transparent);
+}

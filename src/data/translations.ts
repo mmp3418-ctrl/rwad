@@ -1,0 +1,326 @@
+export type Locale = "ar" | "en";
+
+export const translations = {
+  ar: {
+    dir: "rtl" as const,
+    meta: {
+      title: "شركة رواد عالم السيارات | استيراد وسائل النقل وكمالياتها",
+      description:
+        "شركة رواد عالم السيارات لإستيراد وسائل النقل وكمالياتها بمختلف أنواعها — ريادة في استيراد السيارات، المعدات الثقيلة، والمركبات البحرية في ليبيا.",
+    },
+    nav: {
+      home: "الرئيسية",
+      services: "خدماتنا",
+      about: "عن الشركة",
+      contact: "تواصل معنا",
+      cta: "اطلب استشارة",
+      openMenu: "فتح القائمة",
+      closeMenu: "إغلاق القائمة",
+    },
+    hero: {
+      badge: "الريادة في الاستيراد والحلول المتكاملة",
+      title: "شركة رواد عالم السيارات",
+      subtitle: "لإستيراد وسائل النقل وكمالياتها بمختلف أنواعها",
+      description:
+        "شريككم الموثوق في ليبيا لتوفير أحدث المركبات والمعدات الثقيلة والحلول البحرية من الأسواق العالمية، مع دعم فني وخدمة ما بعد البيع بمعايير احترافية.",
+      ctaPrimary: "استكشف خدماتنا",
+      ctaSecondary: "تواصل مباشرة",
+    },
+    services: {
+      eyebrow: "قطاعات الأعمال",
+      title: "خدماتنا",
+      description:
+        "منظومة متكاملة تغطي الاستيراد والتوريد والتأجير وقطع الغيار والكماليات عبر القطاعات البرية والثقيلة والبحرية.",
+      items: [
+        {
+          id: "01",
+          title: "استيراد وبيع السيارات",
+          description:
+            "توفير أحدث الموديلات والمركبات بمختلف فئاتها وفق أعلى المواصفات القياسية.",
+        },
+        {
+          id: "02",
+          title: "تأجير السيارات",
+          description:
+            "حلول تأجير مرنة للأفراد والشركات بأسطول حديث ومجهز بالكامل.",
+        },
+        {
+          id: "03",
+          title: "الآلات والمعدات الثقيلة",
+          description:
+            "استيراد وتوريد المعدات الإنشائية والصناعية الثقيلة للمشاريع الكبرى.",
+        },
+        {
+          id: "04",
+          title: "موطوات البحر والمركبات البحرية",
+          description:
+            "توفير الدراجات المائية (الجات سكي) ووسائل النقل البحري الترفيهية والمهنية.",
+        },
+        {
+          id: "05",
+          title: "قطع الغيار الأصلية",
+          description:
+            "منظومة متكاملة لتوفير قطع الغيار المعتمدة للسيارات والآلات الثقيلة والبحرية.",
+        },
+        {
+          id: "06",
+          title: "الكماليات والإكسسوارات",
+          description:
+            "تشكيلة واسعة من كماليات السيارات ومعدات التجهيز عالية الجودة.",
+        },
+      ],
+    },
+    standards: {
+      eyebrow: "التميز التشغيلي",
+      title: "معايير الجودة والاعتمادية",
+      description:
+        "نبني علاقات طويلة الأمد على الشفافية، المطابقة القياسية، وسلسلة توريد موثوقة.",
+      pillars: [
+        {
+          title: "الاستيراد المباشر من الأسواق العالمية",
+          description: "شبكات توريد عالمية تضمن أصالة المنتج وسرعة التوريد.",
+        },
+        {
+          title: "مطابقة المواصفات القياسية",
+          description: "اختيار دقيق وفق معايير الجودة والمتطلبات التشغيلية.",
+        },
+        {
+          title: "تغطية شاملة: بري، ثقيل، وبحري",
+          description: "حلول متكاملة عبر قطاعات النقل والمعدات والبحر.",
+        },
+      ],
+    },
+    about: {
+      eyebrow: "هويتنا المؤسسية",
+      title: "عن الشركة",
+      description:
+        "شركة رواد عالم السيارات كيان تجاري متخصص في استيراد وسائل النقل وكمالياتها بمختلف أنواعها، يعمل وفق منهجية احترافية تجمع بين الخبرة السوقية والدقة التقنية.",
+      points: [
+        "تركيز على الاعتمادية والاستدامة في سلاسل التوريد",
+        "حلول مخصصة للأفراد والمؤسسات والمشاريع الكبرى",
+        "دعم متكامل يشمل الاستشارة والتوريد وخدمة ما بعد البيع",
+      ],
+      profileLabel: "الملف المؤسسي",
+      sectorsLabel: "القطاعات",
+      sectorsValue: "بري / ثقيل / بحري",
+    },
+    contact: {
+      eyebrow: "قنوات الاتصال",
+      title: "تواصل معنا",
+      description:
+        "للاستفسارات والعروض التجارية والطلبات الخاصة، تواصل مباشرة عبر الهاتف أو واتساب، أو أرسل طلبك عبر النموذج.",
+      channelsTitle: "قنوات التواصل المباشر",
+      formTitle: "نموذج استفسار سريع",
+      locationLabel: "الموقع",
+      locationValue: "ليبيا",
+      phoneLabel: "هاتف / واتساب",
+      call: "اتصال",
+      whatsapp: "واتساب",
+      fullName: "الاسم الكامل",
+      fullNamePlaceholder: "أدخل اسمك الكامل",
+      phone: "رقم الهاتف",
+      phonePlaceholder: "مثال: 091XXXXXXX",
+      service: "نوع الخدمة المطلوبة",
+      servicePlaceholder: "اختر الخدمة",
+      message: "تفاصيل الطلب",
+      messagePlaceholder: "اكتب تفاصيل طلبك أو استفسارك...",
+      submit: "إرسال عبر واتساب",
+      validation: {
+        name: "يرجى إدخال الاسم الكامل",
+        phone: "يرجى إدخال رقم هاتف صحيح",
+        service: "يرجى اختيار نوع الخدمة",
+        message: "يرجى كتابة تفاصيل الطلب",
+      },
+      whatsappIntro: "طلب استشارة جديد من الموقع",
+      whatsappName: "الاسم",
+      whatsappPhone: "الهاتف",
+      whatsappService: "الخدمة",
+      whatsappMessage: "التفاصيل",
+    },
+    footer: {
+      legalName:
+        "شركة رواد عالم السيارات لإستيراد وسائل النقل وكمالياتها بمختلف أنواعها",
+      quickLinks: "روابط سريعة",
+      contactInfo: "بيانات التواصل",
+      rights: "جميع الحقوق محفوظة",
+    },
+    theme: {
+      light: "الوضع الفاتح",
+      dark: "الوضع الداكن",
+    },
+    lang: {
+      ar: "ع",
+      en: "EN",
+    },
+  },
+  en: {
+    dir: "ltr" as const,
+    meta: {
+      title: "Rowad Alam Al-Sayarat | Transportation Import & Accessories",
+      description:
+        "Rowad Alam Al-Sayarat Co. for Importing Transportation Means & Accessories — leadership in automotive, heavy machinery, and marine solutions across Libya.",
+    },
+    nav: {
+      home: "Home",
+      services: "Services",
+      about: "About",
+      contact: "Contact",
+      cta: "Request Consultation",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+    },
+    hero: {
+      badge: "Leadership in Import & Integrated Solutions",
+      title: "Rowad Alam Al-Sayarat",
+      subtitle: "Importing Transportation Means & Accessories of All Types",
+      description:
+        "Your trusted partner in Libya for sourcing modern vehicles, heavy equipment, and marine solutions from global markets — backed by professional after-sales support.",
+      ctaPrimary: "Explore Our Services",
+      ctaSecondary: "Contact Directly",
+    },
+    services: {
+      eyebrow: "Business Divisions",
+      title: "Our Services",
+      description:
+        "An integrated portfolio covering import, supply, rental, genuine parts, and accessories across land, heavy, and marine sectors.",
+      items: [
+        {
+          id: "01",
+          title: "Importing & Selling Cars",
+          description:
+            "Supplying the latest models and vehicle categories to the highest quality standards.",
+        },
+        {
+          id: "02",
+          title: "Car Rental",
+          description:
+            "Flexible rental solutions for individuals and enterprises with a modern, fully equipped fleet.",
+        },
+        {
+          id: "03",
+          title: "Heavy Machinery & Equipment",
+          description:
+            "Importing and supplying construction and industrial heavy equipment for major projects.",
+        },
+        {
+          id: "04",
+          title: "Jet Skis & Marine Vehicles",
+          description:
+            "Providing jet skis and recreational and professional marine transportation means.",
+        },
+        {
+          id: "05",
+          title: "Genuine Spare Parts",
+          description:
+            "An integrated system for certified spare parts for cars, heavy machinery, and marine units.",
+        },
+        {
+          id: "06",
+          title: "Accessories & Upgrades",
+          description:
+            "A wide selection of automotive accessories and high-quality equipment upgrades.",
+        },
+      ],
+    },
+    standards: {
+      eyebrow: "Operational Excellence",
+      title: "Quality Standards & Reliability",
+      description:
+        "We build long-term partnerships on transparency, certified compliance, and a dependable supply chain.",
+      pillars: [
+        {
+          title: "Direct Global Sourcing",
+          description:
+            "International supply networks that secure authenticity and reliable delivery timelines.",
+        },
+        {
+          title: "Certified Quality Standards",
+          description:
+            "Precise selection aligned with quality benchmarks and operational requirements.",
+        },
+        {
+          title: "Comprehensive Land, Heavy & Marine Coverage",
+          description:
+            "Integrated solutions spanning transport, heavy equipment, and marine sectors.",
+        },
+      ],
+    },
+    about: {
+      eyebrow: "Corporate Identity",
+      title: "About the Company",
+      description:
+        "Rowad Alam Al-Sayarat is a specialized commercial entity focused on importing transportation means and accessories of all types, combining market expertise with technical precision.",
+      points: [
+        "Reliability and continuity at the core of our supply chains",
+        "Tailored solutions for individuals, organizations, and major projects",
+        "End-to-end support from consultation to after-sales service",
+      ],
+      profileLabel: "Corporate Profile",
+      sectorsLabel: "Sectors",
+      sectorsValue: "Land / Heavy / Marine",
+    },
+    contact: {
+      eyebrow: "Communication Channels",
+      title: "Contact Us",
+      description:
+        "For commercial inquiries, quotations, and specialized requests, reach us by phone or WhatsApp, or submit your request through the form.",
+      channelsTitle: "Direct Channels",
+      formTitle: "Quick Inquiry Form",
+      locationLabel: "Location",
+      locationValue: "Libya",
+      phoneLabel: "Phone / WhatsApp",
+      call: "Call",
+      whatsapp: "WhatsApp",
+      fullName: "Full Name",
+      fullNamePlaceholder: "Enter your full name",
+      phone: "Phone Number",
+      phonePlaceholder: "e.g. 091XXXXXXX",
+      service: "Required Service",
+      servicePlaceholder: "Select a service",
+      message: "Request Details",
+      messagePlaceholder: "Describe your request or inquiry...",
+      submit: "Send via WhatsApp",
+      validation: {
+        name: "Please enter your full name",
+        phone: "Please enter a valid phone number",
+        service: "Please select a service type",
+        message: "Please provide request details",
+      },
+      whatsappIntro: "New consultation request from the website",
+      whatsappName: "Name",
+      whatsappPhone: "Phone",
+      whatsappService: "Service",
+      whatsappMessage: "Details",
+    },
+    footer: {
+      legalName:
+        "Rowad Alam Al-Sayarat Co. for Importing Transportation Means & Accessories of All Types",
+      quickLinks: "Quick Links",
+      contactInfo: "Contact Information",
+      rights: "All rights reserved",
+    },
+    theme: {
+      light: "Light mode",
+      dark: "Dark mode",
+    },
+    lang: {
+      ar: "AR",
+      en: "EN",
+    },
+  },
+} as const;
+
+export type TranslationDictionary = (typeof translations)[Locale];
+
+export const PHONES = [
+  {
+    display: "+218 91-5904640",
+    tel: "+218915904640",
+    wa: "218915904640",
+  },
+  {
+    display: "+218 91-0660012",
+    tel: "+218910660012",
+    wa: "218910660012",
+  },
+] as const;
