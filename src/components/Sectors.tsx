@@ -24,10 +24,10 @@ export function Sectors() {
             <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#8B0000] uppercase">
               {t.sectors.eyebrow}
             </p>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#0B2D5B] dark:text-white md:text-4xl">
+            <h2 className="t-heading font-display text-3xl font-extrabold tracking-tight md:text-4xl">
               {t.sectors.title}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#1E293B] dark:text-[#E2E8F0] md:text-lg">
+            <p className="t-body mt-4 text-base leading-relaxed md:text-lg">
               {t.sectors.description}
             </p>
             <div className="metallic-line mt-8 h-px w-40 opacity-80" />
@@ -49,30 +49,17 @@ export function Sectors() {
                   }}
                   className="shimmer-card group border border-[#E2E8F0] bg-white p-6 shadow-[var(--shadow)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#8B0000] dark:border-[#C0C6CC]/25 dark:bg-[#0B1B33]"
                 >
-                  <div
-                    className="mb-5 inline-flex h-11 w-11 items-center justify-center transition-colors duration-300 group-hover:bg-[#8B0000] group-hover:text-white"
-                    style={{
-                      backgroundColor:
-                        index === 2
-                          ? "rgba(139,0,0,0.12)"
-                          : "rgba(11,45,91,0.1)",
-                      color: index === 1 ? "#64748B" : "#0B2D5B",
-                    }}
-                  >
-                    <Icon
-                      size={20}
-                      strokeWidth={1.5}
-                      className="dark:text-[#C0C6CC] group-hover:!text-white"
-                    />
+                  <div className="mb-5 inline-flex h-11 w-11 items-center justify-center bg-[#0B2D5B]/10 text-[#0B2D5B] transition-colors duration-300 group-hover:bg-[#8B0000] group-hover:text-white dark:bg-[#C0C6CC]/10 dark:text-[#C0C6CC]">
+                    <Icon size={20} strokeWidth={1.5} />
                   </div>
                   <span
                     className="mb-3 block h-0.5 w-10 transition-all duration-300 group-hover:w-16"
                     style={{ backgroundColor: ACCENTS[index] }}
                   />
-                  <h3 className="relative z-[1] text-lg font-bold text-[#0B2D5B] dark:text-white">
+                  <h3 className="t-heading relative z-[1] text-lg font-bold">
                     {item.title}
                   </h3>
-                  <p className="relative z-[1] mt-3 text-sm leading-relaxed text-[#334155] dark:text-[#E2E8F0]">
+                  <p className="t-body relative z-[1] mt-3 text-sm leading-relaxed">
                     {item.description}
                   </p>
                 </motion.article>

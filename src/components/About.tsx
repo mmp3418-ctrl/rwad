@@ -75,10 +75,10 @@ export function About() {
               <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#8B0000] uppercase">
                 {t.about.eyebrow}
               </p>
-              <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#0B2D5B] dark:text-white md:text-4xl">
+              <h2 className="t-heading font-display text-3xl font-extrabold tracking-tight md:text-4xl">
                 {t.about.title}
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#1E293B] dark:text-[#E2E8F0] md:text-lg">
+              <p className="t-body mt-5 text-base leading-relaxed md:text-lg">
                 {t.about.description}
               </p>
               <ul className="mt-8 space-y-4">
@@ -89,7 +89,7 @@ export function About() {
                       strokeWidth={1.5}
                       className="mt-0.5 shrink-0 text-[#8B0000]"
                     />
-                    <span className="text-sm leading-relaxed text-[#0F172A] dark:text-[#E2E8F0] md:text-base">
+                    <span className="t-body text-sm leading-relaxed md:text-base">
                       {point}
                     </span>
                   </li>
@@ -105,35 +105,25 @@ export function About() {
               className="shimmer-card relative overflow-hidden border border-[#E2E8F0] bg-white p-7 shadow-[var(--shadow)] dark:border-[#C0C6CC]/25 dark:bg-[#0B1B33] md:p-8"
             >
               <div className="absolute inset-x-0 top-0 h-1 bg-[#8B0000]" />
-              <p className="relative z-[1] text-xs font-bold tracking-[0.16em] text-[#475569] uppercase dark:text-[#C0C6CC]">
+              <p className="t-muted relative z-[1] text-xs font-bold tracking-[0.16em] uppercase">
                 {t.about.profileLabel}
               </p>
-              <p className="relative z-[1] mt-5 text-xl font-bold leading-snug text-[#0B2D5B] dark:text-white">
+              <p className="t-heading relative z-[1] mt-5 text-xl font-bold leading-snug">
                 {t.footer.legalName}
               </p>
               <div className="metallic-line relative z-[1] my-6 h-px w-full opacity-70" />
               <dl className="relative z-[1] space-y-4 text-sm">
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-[#334155] dark:text-[#CBD5E1]">
-                    {t.contact.locationLabel}
-                  </dt>
-                  <dd className="font-bold text-[#0F172A] dark:text-white">
-                    {t.contact.locationValue}
-                  </dd>
+                  <dt className="t-muted">{t.contact.locationLabel}</dt>
+                  <dd className="t-heading font-bold">{t.contact.locationValue}</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-[#334155] dark:text-[#CBD5E1]">
-                    {t.services.title}
-                  </dt>
-                  <dd className="font-bold text-[#0F172A] dark:text-white">06</dd>
+                  <dt className="t-muted">{t.services.title}</dt>
+                  <dd className="t-heading font-bold">06</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-[#334155] dark:text-[#CBD5E1]">
-                    {t.about.sectorsLabel}
-                  </dt>
-                  <dd className="font-bold text-[#0F172A] dark:text-white">
-                    {t.about.sectorsValue}
-                  </dd>
+                  <dt className="t-muted">{t.about.sectorsLabel}</dt>
+                  <dd className="t-heading font-bold">{t.about.sectorsValue}</dd>
                 </div>
               </dl>
             </motion.aside>

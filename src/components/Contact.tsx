@@ -110,17 +110,17 @@ export function Contact() {
             <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#8B0000] uppercase">
               {t.contact.eyebrow}
             </p>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#0B2D5B] dark:text-white md:text-4xl">
+            <h2 className="t-heading font-display text-3xl font-extrabold tracking-tight md:text-4xl">
               {t.contact.title}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#1E293B] dark:text-[#E2E8F0] md:text-lg">
+            <p className="t-body mt-4 text-base leading-relaxed md:text-lg">
               {t.contact.description}
             </p>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-[#0B2D5B] dark:text-white">
+              <h3 className="t-heading text-lg font-bold">
                 {t.contact.channelsTitle}
               </h3>
 
@@ -130,10 +130,10 @@ export function Contact() {
                   className="shimmer-card relative overflow-hidden border border-[#E2E8F0] bg-white p-5 shadow-[var(--shadow)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8B0000]/55 dark:border-[#C0C6CC]/25 dark:bg-[#0B1B33]"
                 >
                   <div className="metallic-line absolute inset-x-0 top-0 h-0.5" />
-                  <p className="relative z-[1] mb-2 text-xs font-semibold text-[#334155] dark:text-[#CBD5E1]">
+                  <p className="t-muted relative z-[1] mb-2 text-xs font-semibold">
                     {t.contact.phoneLabel}
                   </p>
-                  <p className="relative z-[1] mb-4 text-xl font-extrabold text-[#0B2D5B] dark:text-white">
+                  <p className="t-heading relative z-[1] mb-4 text-xl font-extrabold">
                     <PhoneNumber value={phone.display} />
                   </p>
                   <div className="relative z-[1] flex flex-wrap gap-2">
@@ -189,10 +189,10 @@ export function Contact() {
                   className="mt-0.5 shrink-0 text-[#8B0000]"
                 />
                 <div>
-                  <p className="text-xs font-semibold text-[#334155] dark:text-[#CBD5E1]">
+                  <p className="t-muted text-xs font-semibold">
                     {t.contact.locationLabel}
                   </p>
-                  <p className="mt-1 text-base font-bold text-[#0B2D5B] dark:text-white">
+                  <p className="t-heading mt-1 text-base font-bold">
                     {t.contact.locationValue}
                   </p>
                 </div>
@@ -204,7 +204,7 @@ export function Contact() {
               noValidate
               className="shimmer-card border border-[#E2E8F0] bg-white p-6 shadow-[var(--shadow)] dark:border-[#C0C6CC]/25 dark:bg-[#0B1B33] md:p-8"
             >
-              <h3 className="relative z-[1] mb-6 text-lg font-bold text-[#0B2D5B] dark:text-white">
+              <h3 className="t-heading relative z-[1] mb-6 text-lg font-bold">
                 {t.contact.formTitle}
               </h3>
 
@@ -270,7 +270,7 @@ export function Contact() {
                 </Field>
 
                 <fieldset>
-                  <legend className="mb-2 block text-sm font-semibold text-[#0F172A] dark:text-[#E2E8F0]">
+                  <legend className="t-body mb-2 block text-sm font-semibold">
                     {t.contact.sendTo}
                   </legend>
                   <div className="grid gap-2 sm:grid-cols-2">
@@ -302,7 +302,7 @@ export function Contact() {
               <button type="submit" className="btn-navy relative z-[1] mt-6">
                 {t.contact.submit}
               </button>
-              <p className="relative z-[1] mt-3 text-xs text-[#334155] dark:text-[#CBD5E1]">
+              <p className="t-muted relative z-[1] mt-3 text-xs">
                 {t.contact.formHint}
               </p>
             </form>
@@ -326,10 +326,7 @@ function Field({
 }) {
   return (
     <div>
-      <label
-        htmlFor={htmlFor}
-        className="mb-2 block text-sm font-semibold text-[#0F172A] dark:text-[#E2E8F0]"
-      >
+      <label htmlFor={htmlFor} className="t-body mb-2 block text-sm font-semibold">
         {label}
       </label>
       {children}

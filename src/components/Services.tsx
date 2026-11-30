@@ -34,10 +34,10 @@ export function Services() {
             <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#8B0000] uppercase">
               {t.services.eyebrow}
             </p>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#0B2D5B] dark:text-white md:text-4xl">
+            <h2 className="t-heading font-display text-3xl font-extrabold tracking-tight md:text-4xl">
               {t.services.title}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#1E293B] dark:text-[#E2E8F0] md:text-lg">
+            <p className="t-body mt-4 text-base leading-relaxed md:text-lg">
               {t.services.description}
             </p>
             <div className="metallic-line mt-8 h-px w-full max-w-md opacity-75" />
@@ -69,7 +69,7 @@ export function Services() {
                     </span>
 
                     <div className="mb-7 flex items-start justify-between gap-4">
-                      <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#475569] dark:text-[#C0C6CC]/80">
+                      <span className="t-muted font-mono text-xs font-bold tracking-[0.2em]">
                         SPEC {item.id}
                       </span>
                       <span className="inline-flex h-11 w-11 items-center justify-center bg-[#0B2D5B]/10 text-[#0B2D5B] transition-colors duration-300 group-hover:bg-[#8B0000] group-hover:text-white dark:bg-[#C0C6CC]/10 dark:text-[#C0C6CC]">
@@ -77,10 +77,10 @@ export function Services() {
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-[#0B2D5B] dark:text-white md:text-xl">
+                    <h3 className="t-heading text-lg font-bold md:text-xl">
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#334155] dark:text-[#E2E8F0]">
+                    <p className="t-body mt-3 text-sm leading-relaxed">
                       {item.description}
                     </p>
 

@@ -32,14 +32,10 @@ export function Navbar() {
     { id: "contact", label: t.nav.contact },
   ];
 
-  const solid = scrolled || open;
-
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid
-          ? "border-b border-[#E2E8F0] bg-white/95 shadow-md shadow-slate-900/5 backdrop-blur-md dark:border-[#C0C6CC]/25 dark:bg-[#061121]/95"
-          : "border-b border-transparent bg-transparent"
+      className={`nav-glass fixed inset-x-0 top-0 z-50 transition-[background,box-shadow,border-color] duration-300 ${
+        scrolled ? "shadow-lg" : ""
       }`}
     >
       <div className="section-pad">
@@ -47,13 +43,7 @@ export function Navbar() {
           <a href="#home" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             {/* LOGO FILE: public/logo.png — single logo placement */}
             <Logo />
-            <span
-              className={`truncate text-sm font-bold tracking-wide sm:text-[0.95rem] ${
-                solid
-                  ? "text-[#0B2D5B] dark:text-white"
-                  : "text-white"
-              }`}
-            >
+            <span className="t-heading truncate text-sm font-bold tracking-wide sm:text-[0.95rem]">
               {locale === "ar" ? "رواد عالم السيارات" : "Rowad Alam Al-Sayarat"}
             </span>
           </a>
@@ -63,11 +53,7 @@ export function Navbar() {
               <a
                 key={link.id}
                 href={`#${link.id}`}
-                className={`px-3 py-2 text-sm font-semibold transition-colors ${
-                  solid
-                    ? "text-[#1E293B] hover:text-[#0B2D5B] dark:text-[#E2E8F0] dark:hover:text-white"
-                    : "text-slate-100 hover:text-white"
-                }`}
+                className="t-body px-3 py-2 text-sm font-semibold transition-colors hover:text-[#0B2D5B] dark:hover:text-white"
               >
                 {link.label}
               </a>
@@ -79,11 +65,7 @@ export function Navbar() {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "dark" ? t.theme.light : t.theme.dark}
-              className={`inline-flex h-9 w-9 items-center justify-center border transition-colors sm:h-10 sm:w-10 ${
-                solid
-                  ? "border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#8B0000] dark:border-[#C0C6CC]/30 dark:bg-[#0B1B33] dark:text-white"
-                  : "border-white/30 bg-white/10 text-white hover:border-white/55"
-              }`}
+              className="inline-flex h-9 w-9 items-center justify-center border border-[#CBD5E1] bg-white/80 text-[#0F172A] transition-colors hover:border-[#8B0000] dark:border-[#C0C6CC]/30 dark:bg-[#0B1B33]/90 dark:text-[#E2E8F0] sm:h-10 sm:w-10"
             >
               {theme === "dark" ? (
                 <Sun size={17} strokeWidth={1.5} />
@@ -93,11 +75,7 @@ export function Navbar() {
             </button>
 
             <div
-              className={`hidden h-9 items-center border p-0.5 sm:inline-flex sm:h-10 ${
-                solid
-                  ? "border-[#CBD5E1] bg-white dark:border-[#C0C6CC]/30 dark:bg-[#0B1B33]"
-                  : "border-white/30 bg-white/10"
-              }`}
+              className="hidden h-9 items-center border border-[#CBD5E1] bg-white/80 p-0.5 dark:border-[#C0C6CC]/30 dark:bg-[#0B1B33]/90 sm:inline-flex sm:h-10"
               role="group"
               aria-label="Language"
             >
@@ -109,9 +87,7 @@ export function Navbar() {
                   className={`h-8 min-w-9 px-2 text-xs font-bold sm:h-9 sm:min-w-10 ${
                     locale === code
                       ? "bg-[#0B2D5B] text-white"
-                      : solid
-                        ? "text-[#334155] hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:text-white"
-                        : "text-slate-200 hover:text-white"
+                      : "t-muted hover:text-[#0F172A] dark:hover:text-white"
                   }`}
                 >
                   {t.lang[code]}
@@ -128,11 +104,7 @@ export function Navbar() {
 
             <button
               type="button"
-              className={`inline-flex h-9 w-9 items-center justify-center border lg:hidden sm:h-10 sm:w-10 ${
-                solid
-                  ? "border-[#CBD5E1] bg-white text-[#0F172A] dark:border-[#C0C6CC]/30 dark:bg-[#0B1B33] dark:text-white"
-                  : "border-white/30 bg-white/10 text-white"
-              }`}
+              className="inline-flex h-9 w-9 items-center justify-center border border-[#CBD5E1] bg-white/80 text-[#0F172A] dark:border-[#C0C6CC]/30 dark:bg-[#0B1B33]/90 dark:text-[#E2E8F0] lg:hidden sm:h-10 sm:w-10"
               aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
               onClick={() => setOpen((v) => !v)}
             >
@@ -149,7 +121,8 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
-            className="border-t border-[#E2E8F0] bg-white dark:border-[#C0C6CC]/20 dark:bg-[#061121] lg:hidden"
+            className="border-t border-slate-200/70 bg-white/90 backdrop-blur-lg dark:border-[#C0C6CC]/20 dark:bg-[#061121]/90 lg:hidden"
+            style={{ WebkitBackdropFilter: "blur(16px)" }}
           >
             <div className="section-pad py-4">
               <div className="container-max flex flex-col">
@@ -158,7 +131,7 @@ export function Navbar() {
                     key={link.id}
                     href={`#${link.id}`}
                     onClick={() => setOpen(false)}
-                    className="border-b border-[#E2E8F0] py-3.5 text-base font-semibold text-[#0B2D5B] last:border-0 dark:border-[#C0C6CC]/15 dark:text-white"
+                    className="t-heading border-b border-[#E2E8F0] py-3.5 text-base font-semibold last:border-0 dark:border-[#C0C6CC]/15"
                   >
                     {link.label}
                   </a>
