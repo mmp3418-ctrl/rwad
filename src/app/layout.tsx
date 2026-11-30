@@ -38,11 +38,16 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('rowad-theme');var l=localStorage.getItem('rowad-locale');var d=document.documentElement;if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){d.classList.add('dark');d.style.colorScheme='dark';}else{d.classList.remove('dark');d.style.colorScheme='light';}if(l==='en'){d.lang='en';d.dir='ltr';}else{d.lang='ar';d.dir='rtl';}}catch(e){}})();`,
+            __html: `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme')||localStorage.getItem('rowad-theme');if(t!=='light'&&t!=='dark'){t='light';}if(t==='dark'){d.classList.add('dark');}else{d.classList.remove('dark');}d.style.colorScheme=t;d.dataset.theme=t;var l=localStorage.getItem('locale')||localStorage.getItem('rowad-locale');if(l==='en'){d.lang='en';d.dir='ltr';}else{d.lang='ar';d.dir='rtl';}}catch(e){}})();`,
           }}
         />
       </head>
-      <body className="antialiased" data-locale="ar" suppressHydrationWarning>
+      <body
+        className="bg-[#F4F6F9] text-[#1E293B] antialiased dark:bg-[#050C18] dark:text-[#E2E8F0]"
+        data-locale="ar"
+        data-theme="light"
+        suppressHydrationWarning
+      >
         <Providers>{children}</Providers>
       </body>
     </html>

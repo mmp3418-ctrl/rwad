@@ -3,6 +3,7 @@
 import { useApp } from "@/context/AppContext";
 import { PHONES } from "@/data/translations";
 import { PhoneNumber } from "@/components/PhoneNumber";
+import { Logo } from "@/components/Logo";
 
 export function Footer() {
   const { t } = useApp();
@@ -17,14 +18,19 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-white/10 bg-[#0B2D5B] text-[#C0C6CC]">
-      <div className="section-pad py-14 md:py-16">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0B2D5B] text-[#C0C6CC]">
+      <div
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(192,198,204,0.12),transparent_45%),radial-gradient(ellipse_at_90%_100%,rgba(139,0,0,0.2),transparent_40%)]"
+        aria-hidden
+      />
+      <div className="blueprint-grid absolute inset-0 opacity-20" aria-hidden />
+
+      <div className="section-pad relative py-14 md:py-16">
         <div className="container-max grid gap-10 md:grid-cols-[1.4fr_0.8fr_1fr]">
           <div>
             <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center border border-[#C0C6CC]/35 bg-white/5 text-[0.7rem] font-black tracking-[0.12em] text-white">
-                RA
-              </span>
+              {/* LOGO FILE: public/logo.png — Footer emblem */}
+              <Logo size="footer" />
               <span className="text-sm font-bold tracking-wide text-white">
                 Rowad Alam Al-Sayarat
               </span>
@@ -67,7 +73,7 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li className="text-[#C0C6CC]">{t.contact.locationValue}</li>
+              <li>{t.contact.locationValue}</li>
             </ul>
           </div>
         </div>

@@ -1,73 +1,79 @@
 @import "tailwindcss";
 
+/* Ensure dark: utilities respond to <html class="dark"> */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-arabic: var(--font-cairo), "Tahoma", sans-serif;
   --font-latin: var(--font-plus-jakarta), "Segoe UI", sans-serif;
   --color-navy: #0b2d5b;
-  --color-navy-deep: #050d1a;
+  --color-navy-deep: #050c18;
   --color-silver: #c0c6cc;
   --color-crimson: #8b0000;
 }
 
-/* ─── Light Mode (default) ─── */
+/* ═══════════ LIGHT MODE ═══════════ */
 :root {
   --navy: #0b2d5b;
-  --navy-deep: #050d1a;
   --silver: #c0c6cc;
   --crimson: #8b0000;
 
-  --surface: #f1f5f9;
-  --surface-elevated: #ffffff;
-  --surface-muted: #e2e8f0;
+  --bg: #f4f6f9;
+  --bg-elevated: #ffffff;
+  --bg-muted: #e8edf3;
 
-  --ink: #0f172a;
-  --ink-heading: #0b2d5b;
-  --ink-body: #334155;
-  --ink-muted: #475569;
+  --text: #1e293b;
+  --text-heading: #0b2d5b;
+  --text-muted: #334155;
+  --text-faint: #475569;
 
-  --border: rgb(226 232 240 / 0.9);
-  --border-strong: #cbd5e1;
+  --border: #d8dee8;
+  --border-strong: #c0c6cc;
 
-  --nav-bg: rgb(255 255 255 / 0.88);
-  --card-bg: #ffffff;
-  --card-shadow: 0 12px 40px rgb(15 23 42 / 0.06);
+  --nav-bg: rgb(255 255 255 / 0.92);
+  --card-shadow: 0 14px 40px rgb(15 23 42 / 0.07);
 
   --input-bg: #ffffff;
   --input-text: #0f172a;
   --input-border: #cbd5e1;
   --input-placeholder: #64748b;
 
-  --accent: #8b0000;
-  --ring: rgb(139 0 0 / 0.35);
+  --grid-line: rgb(11 45 91 / 0.05);
+  --glow-navy: rgb(11 45 91 / 0.12);
+  --glow-crimson: rgb(139 0 0 / 0.08);
+  --glow-silver: rgb(192 198 204 / 0.35);
+
+  color-scheme: light;
 }
 
-/* ─── Dark Mode ─── */
-.dark {
-  --surface: #050d1a;
-  --surface-elevated: #0b192c;
-  --surface-muted: #0f2138;
+/* ═══════════ DARK MODE ═══════════ */
+html.dark {
+  --bg: #050c18;
+  --bg-elevated: #0a1628;
+  --bg-muted: #0f1f36;
 
-  --ink: #ffffff;
-  --ink-heading: #ffffff;
-  --ink-body: #cbd5e1;
-  --ink-muted: #94a3b8;
+  --text: #e2e8f0;
+  --text-heading: #ffffff;
+  --text-muted: #e2e8f0;
+  --text-faint: #cbd5e1;
 
-  --border: rgb(192 198 204 / 0.2);
-  --border-strong: rgb(192 198 204 / 0.35);
+  --border: rgb(192 198 204 / 0.22);
+  --border-strong: rgb(192 198 204 / 0.38);
 
-  --nav-bg: rgb(5 13 26 / 0.88);
-  --card-bg: #0b192c;
-  --card-shadow: 0 18px 48px rgb(0 0 0 / 0.45);
+  --nav-bg: rgb(5 12 24 / 0.92);
+  --card-shadow: 0 18px 48px rgb(0 0 0 / 0.5);
 
   --input-bg: #081222;
   --input-text: #ffffff;
-  --input-border: rgb(192 198 204 / 0.3);
+  --input-border: rgb(192 198 204 / 0.32);
   --input-placeholder: #94a3b8;
 
-  --accent: #8b0000;
-  --ring: rgb(192 198 204 / 0.35);
+  --grid-line: rgb(192 198 204 / 0.045);
+  --glow-navy: rgb(11 45 91 / 0.45);
+  --glow-crimson: rgb(139 0 0 / 0.22);
+  --glow-silver: rgb(192 198 204 / 0.12);
+
+  color-scheme: dark;
 }
 
 *,
@@ -85,11 +91,11 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  background: var(--surface);
-  color: var(--ink-body);
+  background: var(--bg);
+  color: var(--text);
   transition:
-    background-color 0.35s ease,
-    color 0.35s ease;
+    background-color 0.3s ease,
+    color 0.3s ease;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -108,7 +114,7 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--ink-heading);
+  color: var(--text-heading);
 }
 
 a {
@@ -117,11 +123,11 @@ a {
 }
 
 ::selection {
-  background: rgb(139 0 0 / 0.28);
-  color: var(--ink);
+  background: rgb(139 0 0 / 0.3);
+  color: #ffffff;
 }
 
-/* Custom scrollbars */
+/* Scrollbars */
 * {
   scrollbar-width: thin;
   scrollbar-color: #8b0000 #0b2d5b;
@@ -141,17 +147,6 @@ a {
   border: 2px solid #0b2d5b;
 }
 
-.engineering-grid {
-  background-image:
-    linear-gradient(rgb(192 198 204 / 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(192 198 204 / 0.14) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-.metallic-line {
-  background: linear-gradient(90deg, #0b2d5b, #c0c6cc, #8b0000);
-}
-
 .section-pad {
   padding-inline: clamp(1.15rem, 4vw, 5rem);
 }
@@ -168,12 +163,31 @@ a {
   display: inline-block;
 }
 
-/* Bulletproof form controls */
+.metallic-line {
+  background: linear-gradient(90deg, #0b2d5b, #c0c6cc, #8b0000);
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.ambient-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, var(--glow-navy), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 75%, var(--glow-crimson), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 50% 50%, var(--glow-silver), transparent 70%);
+  pointer-events: none;
+}
+
+/* ─── Form controls (bulletproof) ─── */
 .field-input {
   width: 100%;
   border: 1px solid var(--input-border);
-  background: var(--input-bg);
-  color: var(--input-text);
+  background: var(--input-bg) !important;
+  color: var(--input-text) !important;
   padding: 0.8rem 0.95rem;
   font-size: 0.95rem;
   outline: none;
@@ -184,11 +198,12 @@ a {
 
 .field-input::placeholder {
   color: var(--input-placeholder);
+  opacity: 1;
 }
 
 .field-input:focus {
-  border-color: var(--crimson);
-  box-shadow: 0 0 0 3px var(--ring);
+  border-color: #8b0000;
+  box-shadow: 0 0 0 3px rgb(139 0 0 / 0.25);
 }
 
 .field-input option {
@@ -196,20 +211,125 @@ a {
   color: var(--input-text);
 }
 
-.card-surface {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
+/* ─── Luxury shimmer sweep ─── */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
 }
 
-.text-heading {
-  color: var(--ink-heading);
+.shimmer-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.text-body {
-  color: var(--ink-body);
+.shimmer-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgb(192 198 204 / 0.08) 45%,
+    rgb(255 255 255 / 0.28) 50%,
+    rgb(192 198 204 / 0.08) 55%,
+    transparent 65%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  opacity: 0;
 }
 
-.text-muted {
-  color: var(--ink-muted);
+.shimmer-card:hover::after {
+  opacity: 1;
+  animation: shimmer-sweep 0.65s ease-out forwards;
+}
+
+html.dark .shimmer-card::after {
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgb(192 198 204 / 0.1) 45%,
+    rgb(255 255 255 / 0.18) 50%,
+    rgb(192 198 204 / 0.1) 55%,
+    transparent 65%
+  );
+}
+
+/* ─── Logo backdrop plates ─── */
+.logo-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo-plate::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(192 198 204 / 0.35),
+    transparent 58%
+  );
+  pointer-events: none;
+}
+
+.logo-plate--nav {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.55rem;
+}
+
+.logo-plate--hero {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 1rem;
+}
+
+.logo-plate--feature {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.85rem;
+}
+
+.logo-plate--footer {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.55rem;
+}
+
+/* Light mode: deep navy plate so light/silver logo marks pop */
+:root .logo-plate {
+  background: linear-gradient(145deg, #0b2d5b 0%, #071d3b 100%);
+  box-shadow:
+    0 8px 24px rgb(11 45 91 / 0.28),
+    inset 0 1px 0 rgb(192 198 204 / 0.25);
+  outline: 1px solid rgb(192 198 204 / 0.5);
+}
+
+/* Dark mode: luminous silver-navy spotlight */
+html.dark .logo-plate {
+  background: linear-gradient(145deg, #132e54 0%, #0b2d5b 45%, #081324 100%);
+  box-shadow:
+    0 0 28px rgb(192 198 204 / 0.18),
+    0 10px 28px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(192 198 204 / 0.28);
+  outline-color: rgb(192 198 204 / 0.4);
+}
+
+.logo-img {
+  position: relative;
+  z-index: 1;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
 }

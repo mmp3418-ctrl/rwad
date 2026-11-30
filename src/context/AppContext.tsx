@@ -32,16 +32,41 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-const THEME_KEY = "rowad-theme";
-const LOCALE_KEY = "rowad-locale";
+/** Primary key per product requirements */
+const THEME_KEY = "theme";
+const THEME_KEY_LEGACY = "rowad-theme";
+const LOCALE_KEY = "locale";
+const LOCALE_KEY_LEGACY = "rowad-locale";
+
+function readStoredTheme(): Theme {
+  const raw =
+    localStorage.getItem(THEME_KEY) ?? localStorage.getItem(THEME_KEY_LEGACY);
+  if (raw === "light" || raw === "dark") return raw;
+  return "light";
+}
+
+function readStoredLocale(): Locale {
+  const raw =
+    localStorage.getItem(LOCALE_KEY) ?? localStorage.getItem(LOCALE_KEY_LEGACY);
+  if (raw === "en" || raw === "ar") return raw;
+  return "ar";
+}
 
 function applyDocumentState(locale: Locale, theme: Theme) {
   const root = document.documentElement;
   root.lang = locale;
   root.dir = translations[locale].dir;
-  root.classList.toggle("dark", theme === "dark");
+
+  if (theme === "dark") {
+    root.classList.add("dark");
+  } else {
+    root.classList.remove("dark");
+  }
+
   root.style.colorScheme = theme;
+  root.dataset.theme = theme;
   document.body.setAttribute("data-locale", locale);
+  document.body.setAttribute("data-theme", theme);
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -51,19 +76,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const storedTheme = localStorage.getItem(THEME_KEY) as Theme | null;
-    const storedLocale = localStorage.getItem(LOCALE_KEY) as Locale | null;
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    const nextTheme =
-      storedTheme === "light" || storedTheme === "dark"
-        ? storedTheme
-        : prefersDark
-          ? "dark"
-          : "light";
-    const nextLocale =
-      storedLocale === "en" || storedLocale === "ar" ? storedLocale : "ar";
-
+    const nextTheme = readStoredTheme();
+    const nextLocale = readStoredLocale();
     setTheme(nextTheme);
     setLocaleState(nextLocale);
     applyDocumentState(nextLocale, nextTheme);
@@ -75,6 +89,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     applyDocumentState(locale, theme);
     localStorage.setItem(THEME_KEY, theme);
     localStorage.setItem(LOCALE_KEY, locale);
+    // Keep legacy keys in sync for older sessions
+    localStorage.setItem(THEME_KEY_LEGACY, theme);
+    localStorage.setItem(LOCALE_KEY_LEGACY, locale);
     document.title = translations[locale].meta.title;
   }, [locale, theme, hydrated]);
 
@@ -87,18 +104,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    setTheme((prev) => {
+      const next = prev === "light" ? "dark" : "light";
+      // Apply immediately so CSS flips before paint of next frame
+      const root = document.documentElement;
+      if (next === "dark") root.classList.add("dark");
+      else root.classList.remove("dark");
+      root.style.colorScheme = next;
+      root.dataset.theme = next;
+      localStorage.setItem(THEME_KEY, next);
+      return next;
+    });
   }, []);
 
   const requestService = useCallback((serviceId: string) => {
     setSelectedService(serviceId);
-    const el = document.getElementById("contact");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    document.getElementById("contact")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
     window.setTimeout(() => {
-      const select = document.getElementById("service") as HTMLSelectElement | null;
-      select?.focus();
+      (document.getElementById("service") as HTMLSelectElement | null)?.focus();
     }, 450);
   }, []);
 
